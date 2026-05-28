@@ -708,40 +708,13 @@ const STAGE_BANNERS = {
   '2026-07-20': '🏆 決賽日',
 };
 
-// ── 隨機賽果產生器（固定種子，重新整理結果不變）──
-function mulberry32(a) {
-  return function () {
-    a |= 0; a = a + 0x6D2B79F5 | 0;
-    let t = Math.imul(a ^ a >>> 15, 1 | a);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-}
-
-(function generateResults() {
-  const rng = mulberry32(20260611);
-  const randInt = (min, max) => min + Math.floor(rng() * (max - min + 1));
-  const GOALS = [0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4];
-  const pickGoals = () => GOALS[Math.floor(rng() * GOALS.length)];
-
-  MATCHES.forEach(m => {
-    m.hs = pickGoals();
-    m.as = pickGoals();
-    // 淘汰賽 90 分鐘平手 → 進入延長賽
-    if (m.phase !== 'group' && m.hs === m.as) {
-      m.aet = true;
-      if (rng() < 0.55) {
-        // 延長賽中分出勝負
-        if (rng() < 0.5) m.hs += randInt(1, 2); else m.as += randInt(1, 2);
-      } else {
-        // 延長賽仍平手 → PK 大戰決勝
-        const winnerPk = randInt(3, 5);
-        const loserPk = randInt(1, winnerPk - 1);
-        m.pk = rng() < 0.5 ? { h: winnerPk, a: loserPk } : { h: loserPk, a: winnerPk };
-      }
-    }
-  });
-})();
+// ── 賽果 ──
+// 開賽後在上方 MATCHES 各場物件補上真實比數即可自動顯示，例如：
+//   {date:'2026-06-12',time:'03:00',home:'墨西哥',away:'南非',phase:'group', hs:2, as:1}
+//   hs / as     雙方最終比數（含延長賽）
+//   aet: true   經延長賽分出勝負 → 顯示「延長賽 AET」
+//   pk: {h, a}  PK 大戰比分      → 顯示「延長賽 · PK h-a」
+// 未填比數的場次維持顯示「VS」。
 
 let currentPhase = 'all';
 
