@@ -727,11 +727,18 @@ function mulberry32(a) {
   MATCHES.forEach(m => {
     m.hs = pickGoals();
     m.as = pickGoals();
-    // 淘汰賽平手 → PK 大戰決勝
+    // 淘汰賽 90 分鐘平手 → 進入延長賽
     if (m.phase !== 'group' && m.hs === m.as) {
-      const winnerPk = randInt(3, 5);
-      const loserPk = randInt(1, winnerPk - 1);
-      m.pk = rng() < 0.5 ? { h: winnerPk, a: loserPk } : { h: loserPk, a: winnerPk };
+      m.aet = true;
+      if (rng() < 0.55) {
+        // 延長賽中分出勝負
+        if (rng() < 0.5) m.hs += randInt(1, 2); else m.as += randInt(1, 2);
+      } else {
+        // 延長賽仍平手 → PK 大戰決勝
+        const winnerPk = randInt(3, 5);
+        const loserPk = randInt(1, winnerPk - 1);
+        m.pk = rng() < 0.5 ? { h: winnerPk, a: loserPk } : { h: loserPk, a: winnerPk };
+      }
     }
   });
 })();
@@ -794,7 +801,9 @@ function renderSchedule() {
       const center = hasScore
         ? `<span class="score-badge">${m.hs}<span class="score-dash">-</span>${m.as}</span>`
         : `<span class="vs-badge">VS</span>`;
-      const pkNote = m.pk ? `<div class="pk-note">PK ${m.pk.h} - ${m.pk.a}</div>` : '';
+      const pkNote = m.pk
+        ? `<div class="pk-note">延長賽 · PK ${m.pk.h} - ${m.pk.a}</div>`
+        : (m.aet ? `<div class="pk-note">延長賽 AET</div>` : '');
 
       html += `<div class="match-card${isTbd ? ' tbd-card' : ''}">
         <div class="match-time"><span class="match-time-icon">🕐</span>${m.time}</div>
