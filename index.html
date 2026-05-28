@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026國際足總世界盃賽程表</title>
+<meta name="description" content="2026 FIFA 世界盃完整賽程，台灣時間（UTC+8）">
+<meta name="theme-color" content="#0a1628">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="世界盃賽程">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --surface2: #f0ede8;
+  --text-primary: #1a1814;
+  --text-secondary: #6b6760;
+  --text-muted: #9a9590;
+  --border: rgba(0,0,0,0.08);
+  --border-mid: rgba(0,0,0,0.14);
+  --navy: #0a1628;
+  --gold: #d4a017;
+  --gold-light: #fef3d0;
+  --gold-border: rgba(212,160,23,0.3);
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141210;
+    --surface: #1e1c1a;
+    --surface2: #252320;
+    --text-primary: #f0ede8;
+    --text-secondary: #9a9590;
+    --text-muted: #6b6760;
+    --border: rgba(255,255,255,0.08);
+    --border-mid: rgba(255,255,255,0.14);
+    --navy: #0e1e38;
+    --gold-light: rgba(212,160,23,0.12);
+    --gold-border: rgba(212,160,23,0.25);
+  }
+}
+
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.page-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px 60px;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--navy);
+  color: white;
+  padding: 0 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.site-header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  gap: 12px;
+}
+
+.site-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-cal {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: 'Noto Sans TC', sans-serif;
+  text-decoration: none;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.btn-cal:hover { background: rgba(255,255,255,0.18); }
+
+.btn-cal svg { flex-shrink: 0; }
+
+.kofi-btn img {
+  height: 28px;
+  border-radius: 6px;
+  display: block;
+  max-width: 120px;
+}
+
+@media (max-width: 480px) {
+  .btn-cal .btn-cal-text { display: none; }
+  .btn-cal { padding: 6px 8px; }
+  .kofi-btn img { height: 24px; max-width: 100px; }
+  .site-title { font-size: 13px; }
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--navy);
+  color: white;
+  padding: 36px 28px 32px;
+  border-radius: var(--radius-lg);
+  margin: 16px 0 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  .hero { padding: 24px 16px 24px; }
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 260px; height: 260px;
+  border: 50px solid rgba(255,255,255,0.035);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: 35%;
+  width: 320px; height: 320px;
+  border: 60px solid rgba(255,255,255,0.025);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(212,160,23,0.12);
+  border: 1px solid rgba(212,160,23,0.3);
+  padding: 3px 12px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.hero-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 28px;
+  position: relative;
+}
+
+.hero-stat-num {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+
+/* ── FILTER TABS ── */
+.filter-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.phase-tab {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border-mid);
+  background: var(--surface);
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.15s;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
+.phase-tab:hover {
+  border-color: rgba(0,0,0,0.25);
+  color: var(--text-primary);
+}
+
+.phase-tab.active {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+
+/* ── DATE SECTIONS ── */
+.date-section {
+  margin-bottom: 28px;
+}
+
+.date-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.date-day-num {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  min-width: 42px;
+}
+
+.date-info { display: flex; flex-direction: column; }
+
+.date-weekday {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.date-month {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.date-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.match-count-badge {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ── STAGE BANNER ── */
+.stage-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--gold-light);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+  color: #8a6000;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+  .stage-banner { color: #e8b840; }
+}
+
+.stage-banner-icon { font-size: 18px; }
+
+/* ── MATCH GRID ── */
+.matches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  .matches-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+}
+
+@media (max-width: 360px) {
+  .matches-grid { grid-template-columns: 1fr; }
+}
+
+.match-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px 14px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.match-card:hover {
+  border-color: var(--border-mid);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.match-time {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.match-time-icon { font-size: 12px; }
+
+.match-teams {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.team-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.team-flag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.team-flag .fi {
+  width: 32px;
+  height: 24px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.fi-placeholder {
+  width: 32px;
+  height: 24px;
+  border-radius: 3px;
+  background: var(--surface2);
+  display: inline-block;
+}
+
+.team-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.vs-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 6px;
+  letter-spacing: 0.06em;
+  align-self: center;
+}
+
+.tbd-card {
+  background: var(--surface2);
+  border-style: dashed;
+}
+
+.tbd-card .team-name { color: var(--text-muted); }
+.tbd-card .fi, .tbd-card .fi-placeholder { opacity: 0.3; }
+
+/* ── FOOTER ── */
+.site-footer {
+  margin-top: 48px;
+  padding: 28px 0 16px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.footer-kofi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-kofi img {
+  height: 36px;
+  border-radius: 8px;
+  max-width: 160px;
+  width: auto;
+}
+
+.footer-cal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 8px 16px;
+  border: 1px solid var(--border-mid);
+  border-radius: 20px;
+  background: var(--surface);
+  transition: all 0.15s;
+}
+
+.footer-cal-link:hover {
+  color: var(--text-primary);
+  border-color: rgba(0,0,0,0.22);
+}
+
+.footer-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 14px;
+}
+
+.no-match {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 3rem;
+  grid-column: 1/-1;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <span class="site-title">⚽ 2026 國際足總世界盃賽程表</span>
+    <div class="header-actions">
+      <a href="https://calendar.google.com/calendar/embed?src=72b290894aa6400f9ceada33086893e99e2008e5d5a2530bd15c3e4e2d1290ea%40group.calendar.google.com&ctz=Asia%2FTaipei"
+         class="btn-cal" title="訂閱賽程日曆">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span class="btn-cal-text">訂閱日曆</span>
+      </a>
+      <a href="https://ko-fi.com/finrodchen" target="_blank" rel="noopener" class="kofi-btn" title="Buy me a coffee">
+        <img src="https://storage.ko-fi.com/cdn/kofi3.png?v=6" alt="Buy Me a Coffee at ko-fi.com">
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="page-wrap">
+  <div class="hero">
+    <div class="hero-badge">🏆 官方賽程 · 正體中文版</div>
+    <h1>2026 國際足總世界盃賽程表</h1>
+    <p class="hero-sub">2026年6月12日 — 7月20日 ·  所有時間為台灣時間（UTC+8）</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">48</div>
+        <div class="hero-stat-label">參賽隊伍</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">104</div>
+        <div class="hero-stat-label">場比賽</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">39</div>
+        <div class="hero-stat-label">賽程天數</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="phase-tab active" onclick="filterPhase('all', this)">全部</button>
+    <button class="phase-tab" onclick="filterPhase('group', this)">小組賽</button>
+    <button class="phase-tab" onclick="filterPhase('r32', this)">三十二強</button>
+    <button class="phase-tab" onclick="filterPhase('r16', this)">十六強</button>
+    <button class="phase-tab" onclick="filterPhase('qf', this)">四分之一決賽</button>
+    <button class="phase-tab" onclick="filterPhase('sf', this)">準決賽</button>
+    <button class="phase-tab" onclick="filterPhase('final', this)">決賽</button>
+  </div>
+
+  <div id="schedule-body"></div>
+
+  <footer class="site-footer">
+    <div class="footer-kofi">
+      <span style="font-size:13px;color:var(--text-secondary);">喜歡這個賽程表嗎？</span>
+      <a href="https://ko-fi.com/finrodchen" target="_blank" rel="noopener">
+        <img src="https://storage.ko-fi.com/cdn/kofi3.png?v=6" alt="Buy Me a Coffee at ko-fi.com">
+      </a>
+    </div>
+    <a href="https://calendar.google.com/calendar/embed?src=72b290894aa6400f9ceada33086893e99e2008e5d5a2530bd15c3e4e2d1290ea%40group.calendar.google.com&ctz=Asia%2FTaipei"
+       class="footer-cal-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      訂閱 Google 日曆賽程
+    </a>
+    <p class="footer-note">時間均為台灣時間（UTC+8）· 賽程資訊僅供參考</p>
+  </footer>
+</div>
+
+<script>
+const FLAGS = {
+  '墨西哥':'mx','南非':'za','韓國':'kr','捷克':'cz','加拿大':'ca',
+  '波赫':'ba','卡達':'qa','瑞士':'ch','巴西':'br','摩洛哥':'ma',
+  '美國':'us','巴拉圭':'py','澳大利亞':'au','土耳其':'tr','海地':'ht',
+  '蘇格蘭':'gb-sct','德國':'de','庫拉索':'cw','荷蘭':'nl','日本':'jp',
+  '象牙海岸':'ci','厄瓜多':'ec','瑞典':'se','突尼西亞':'tn','比利時':'be',
+  '埃及':'eg','西班牙':'es','維德角':'cv','沙烏地阿拉伯':'sa','烏拉圭':'uy',
+  '伊朗':'ir','紐西蘭':'nz','法國':'fr','塞內加爾':'sn','伊拉克':'iq',
+  '挪威':'no','阿根廷':'ar','阿爾及利亞':'dz','奧地利':'at','約旦':'jo',
+  '葡萄牙':'pt','剛果（金）':'cd','英格蘭':'gb-eng','克羅埃西亞':'hr',
+  '烏茲別克':'uz','哥倫比亞':'co','迦納':'gh','巴拿馬':'pa',
+};
+
+const WEEKDAYS = ['日','一','二','三','四','五','六'];
+const MONTHS = ['','1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+
+const MATCHES = [
+  {date:'2026-06-12',time:'03:00',home:'墨西哥',away:'南非',phase:'group'},
+  {date:'2026-06-12',time:'10:00',home:'韓國',away:'捷克',phase:'group'},
+  {date:'2026-06-13',time:'03:00',home:'加拿大',away:'波赫',phase:'group'},
+  {date:'2026-06-13',time:'09:00',home:'美國',away:'巴拉圭',phase:'group'},
+  {date:'2026-06-14',time:'03:00',home:'卡達',away:'瑞士',phase:'group'},
+  {date:'2026-06-14',time:'06:00',home:'巴西',away:'摩洛哥',phase:'group'},
+  {date:'2026-06-14',time:'09:00',home:'海地',away:'蘇格蘭',phase:'group'},
+  {date:'2026-06-14',time:'12:00',home:'澳大利亞',away:'土耳其',phase:'group'},
+  {date:'2026-06-15',time:'01:00',home:'德國',away:'庫拉索',phase:'group'},
+  {date:'2026-06-15',time:'04:00',home:'荷蘭',away:'日本',phase:'group'},
+  {date:'2026-06-15',time:'07:00',home:'象牙海岸',away:'厄瓜多',phase:'group'},
+  {date:'2026-06-15',time:'10:00',home:'瑞典',away:'突尼西亞',phase:'group'},
+  {date:'2026-06-16',time:'00:00',home:'西班牙',away:'維德角',phase:'group'},
+  {date:'2026-06-16',time:'03:00',home:'比利時',away:'埃及',phase:'group'},
+  {date:'2026-06-16',time:'06:00',home:'沙烏地阿拉伯',away:'烏拉圭',phase:'group'},
+  {date:'2026-06-16',time:'09:00',home:'伊朗',away:'紐西蘭',phase:'group'},
+  {date:'2026-06-17',time:'03:00',home:'法國',away:'塞內加爾',phase:'group'},
+  {date:'2026-06-17',time:'06:00',home:'伊拉克',away:'挪威',phase:'group'},
+  {date:'2026-06-17',time:'09:00',home:'阿根廷',away:'阿爾及利亞',phase:'group'},
+  {date:'2026-06-17',time:'12:00',home:'奧地利',away:'約旦',phase:'group'},
+  {date:'2026-06-18',time:'01:00',home:'葡萄牙',away:'剛果（金）',phase:'group'},
+  {date:'2026-06-18',time:'04:00',home:'英格蘭',away:'克羅埃西亞',phase:'group'},
+  {date:'2026-06-18',time:'07:00',home:'迦納',away:'巴拿馬',phase:'group'},
+  {date:'2026-06-18',time:'10:00',home:'烏茲別克',away:'哥倫比亞',phase:'group'},
+  {date:'2026-06-19',time:'00:00',home:'捷克',away:'南非',phase:'group'},
+  {date:'2026-06-19',time:'03:00',home:'瑞士',away:'波赫',phase:'group'},
+  {date:'2026-06-19',time:'06:00',home:'加拿大',away:'卡達',phase:'group'},
+  {date:'2026-06-19',time:'09:00',home:'墨西哥',away:'韓國',phase:'group'},
+  {date:'2026-06-20',time:'03:00',home:'美國',away:'澳大利亞',phase:'group'},
+  {date:'2026-06-20',time:'06:00',home:'蘇格蘭',away:'摩洛哥',phase:'group'},
+  {date:'2026-06-20',time:'08:30',home:'巴西',away:'海地',phase:'group'},
+  {date:'2026-06-20',time:'11:00',home:'土耳其',away:'巴拉圭',phase:'group'},
+  {date:'2026-06-21',time:'01:00',home:'荷蘭',away:'瑞典',phase:'group'},
+  {date:'2026-06-21',time:'04:00',home:'德國',away:'象牙海岸',phase:'group'},
+  {date:'2026-06-21',time:'08:00',home:'厄瓜多',away:'庫拉索',phase:'group'},
+  {date:'2026-06-21',time:'12:00',home:'突尼西亞',away:'日本',phase:'group'},
+  {date:'2026-06-22',time:'00:00',home:'西班牙',away:'沙烏地阿拉伯',phase:'group'},
+  {date:'2026-06-22',time:'03:00',home:'比利時',away:'伊朗',phase:'group'},
+  {date:'2026-06-22',time:'06:00',home:'烏拉圭',away:'維德角',phase:'group'},
+  {date:'2026-06-22',time:'09:00',home:'紐西蘭',away:'埃及',phase:'group'},
+  {date:'2026-06-23',time:'01:00',home:'阿根廷',away:'奧地利',phase:'group'},
+  {date:'2026-06-23',time:'05:00',home:'法國',away:'伊拉克',phase:'group'},
+  {date:'2026-06-23',time:'08:00',home:'挪威',away:'塞內加爾',phase:'group'},
+  {date:'2026-06-23',time:'11:00',home:'約旦',away:'阿爾及利亞',phase:'group'},
+  {date:'2026-06-24',time:'01:00',home:'葡萄牙',away:'烏茲別克',phase:'group'},
+  {date:'2026-06-24',time:'04:00',home:'英格蘭',away:'迦納',phase:'group'},
+  {date:'2026-06-24',time:'07:00',home:'巴拿馬',away:'克羅埃西亞',phase:'group'},
+  {date:'2026-06-24',time:'10:00',home:'哥倫比亞',away:'剛果（金）',phase:'group'},
+  {date:'2026-06-25',time:'03:00',home:'瑞士',away:'加拿大',phase:'group'},
+  {date:'2026-06-25',time:'03:00',home:'波赫',away:'卡達',phase:'group'},
+  {date:'2026-06-25',time:'06:00',home:'摩洛哥',away:'海地',phase:'group'},
+  {date:'2026-06-25',time:'06:00',home:'蘇格蘭',away:'巴西',phase:'group'},
+  {date:'2026-06-25',time:'09:00',home:'南非',away:'韓國',phase:'group'},
+  {date:'2026-06-25',time:'09:00',home:'捷克',away:'墨西哥',phase:'group'},
+  {date:'2026-06-26',time:'04:00',home:'庫拉索',away:'象牙海岸',phase:'group'},
+  {date:'2026-06-26',time:'04:00',home:'厄瓜多',away:'德國',phase:'group'},
+  {date:'2026-06-26',time:'07:00',home:'日本',away:'瑞典',phase:'group'},
+  {date:'2026-06-26',time:'07:00',home:'突尼西亞',away:'荷蘭',phase:'group'},
+  {date:'2026-06-26',time:'10:00',home:'巴拉圭',away:'澳大利亞',phase:'group'},
+  {date:'2026-06-26',time:'10:00',home:'土耳其',away:'美國',phase:'group'},
+  {date:'2026-06-27',time:'03:00',home:'挪威',away:'法國',phase:'group'},
+  {date:'2026-06-27',time:'03:00',home:'塞內加爾',away:'伊拉克',phase:'group'},
+  {date:'2026-06-27',time:'08:00',home:'維德角',away:'沙烏地阿拉伯',phase:'group'},
+  {date:'2026-06-27',time:'08:00',home:'烏拉圭',away:'西班牙',phase:'group'},
+  {date:'2026-06-27',time:'11:00',home:'埃及',away:'伊朗',phase:'group'},
+  {date:'2026-06-27',time:'11:00',home:'紐西蘭',away:'比利時',phase:'group'},
+  {date:'2026-06-28',time:'05:00',home:'克羅埃西亞',away:'迦納',phase:'group'},
+  {date:'2026-06-28',time:'05:00',home:'巴拿馬',away:'英格蘭',phase:'group'},
+  {date:'2026-06-28',time:'07:30',home:'哥倫比亞',away:'葡萄牙',phase:'group'},
+  {date:'2026-06-28',time:'07:30',home:'剛果（金）',away:'烏茲別克',phase:'group'},
+  {date:'2026-06-28',time:'10:00',home:'阿爾及利亞',away:'奧地利',phase:'group'},
+  {date:'2026-06-28',time:'10:00',home:'約旦',away:'阿根廷',phase:'group'},
+  {date:'2026-06-29',time:'03:00',home:'待定',away:'待定',phase:'r32'},
+  {date:'2026-06-30',time:'01:00',home:'待定',away:'待定',phase:'r32'},
+  {date:'2026-06-30',time:'04:30',home:'待定',away:'待定',phase:'r32'},
+  {date:'2026-06-30',time:'09:00',home:'待定',away:'待定',phase:'r32'},
+  {date:'2026-07-01',time:'01:00',home:'待定',away:'待定',phase:'r32'},
+  {date:'2026-07-01',time:'05:00',home:'待定',away:'待定',phase:'r32'},
+  {date:'2026-07-01',time:'09:00',home:'待定',away:'待定',phase:'r32'},
+  {date:'2026-07-02',time:'00:00',home:'待定',away:'待定',phase:'r32'},
+  {date:'2026-07-02',time:'04:00',home:'待定',away:'待定',phase:'r32'},
+  {date:'2026-07-02',time:'08:00',home:'待定',away:'待定',phase:'r32'},
+  {date:'2026-07-03',time:'03:00',home:'待定',away:'待定',phase:'r32'},
+  {date:'2026-07-03',time:'07:00',home:'待定',away:'待定',phase:'r32'},
+  {date:'2026-07-03',time:'11:00',home:'待定',away:'待定',phase:'r32'},
+  {date:'2026-07-04',time:'02:00',home:'待定',away:'待定',phase:'r32'},
+  {date:'2026-07-04',time:'06:00',home:'待定',away:'待定',phase:'r32'},
+  {date:'2026-07-04',time:'09:30',home:'待定',away:'待定',phase:'r32'},
+  {date:'2026-07-05',time:'01:00',home:'待定',away:'待定',phase:'r16'},
+  {date:'2026-07-05',time:'05:00',home:'待定',away:'待定',phase:'r16'},
+  {date:'2026-07-06',time:'04:00',home:'待定',away:'待定',phase:'r16'},
+  {date:'2026-07-06',time:'08:00',home:'待定',away:'待定',phase:'r16'},
+  {date:'2026-07-07',time:'03:00',home:'待定',away:'待定',phase:'r16'},
+  {date:'2026-07-07',time:'08:00',home:'待定',away:'待定',phase:'r16'},
+  {date:'2026-07-08',time:'00:00',home:'待定',away:'待定',phase:'r16'},
+  {date:'2026-07-08',time:'04:00',home:'待定',away:'待定',phase:'r16'},
+  {date:'2026-07-10',time:'04:00',home:'待定',away:'待定',phase:'qf'},
+  {date:'2026-07-11',time:'03:00',home:'待定',away:'待定',phase:'qf'},
+  {date:'2026-07-12',time:'05:00',home:'待定',away:'待定',phase:'qf'},
+  {date:'2026-07-12',time:'09:00',home:'待定',away:'待定',phase:'qf'},
+  {date:'2026-07-15',time:'03:00',home:'待定',away:'待定',phase:'sf'},
+  {date:'2026-07-16',time:'03:00',home:'待定',away:'待定',phase:'sf'},
+  {date:'2026-07-19',time:'05:00',home:'待定',away:'待定',phase:'final'},
+  {date:'2026-07-20',time:'03:00',home:'待定',away:'待定',phase:'final'},
+];
+
+const STAGE_BANNERS = {
+  '2026-06-29': '🏆 三十二強淘汰賽 開始',
+  '2026-07-05': '🏆 十六強賽 開始',
+  '2026-07-10': '🏆 四分之一決賽 開始',
+  '2026-07-15': '🏆 準決賽 開始',
+  '2026-07-19': '🏆 季軍賽比賽日',
+  '2026-07-20': '🏆 決賽日',
+};
+
+let currentPhase = 'all';
+
+function filterPhase(phase, btn) {
+  currentPhase = phase;
+  document.querySelectorAll('.phase-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderSchedule();
+}
+
+function renderSchedule() {
+  const body = document.getElementById('schedule-body');
+  const filtered = currentPhase === 'all' ? MATCHES : MATCHES.filter(m => m.phase === currentPhase);
+  const byDate = {};
+  filtered.forEach(m => { if (!byDate[m.date]) byDate[m.date] = []; byDate[m.date].push(m); });
+  const allDates = [...new Set(MATCHES.map(m => m.date))].sort();
+  let html = '';
+
+  allDates.forEach(date => {
+    const matches = byDate[date];
+    if (!matches || matches.length === 0) return;
+    const d = new Date(date + 'T12:00:00');
+    const wd = WEEKDAYS[d.getDay()];
+    const day = d.getDate();
+    const mon = MONTHS[d.getMonth() + 1];
+    const banner = STAGE_BANNERS[date];
+
+    html += `<div class="date-section">`;
+    if (banner && currentPhase === 'all') {
+      html += `<div class="stage-banner"><span class="stage-banner-icon">🏆</span>${banner.replace('🏆 ','')}</div>`;
+    }
+    html += `<div class="date-header">
+      <div class="date-day-num">${day}</div>
+      <div class="date-info">
+        <span class="date-weekday">週${wd}</span>
+        <span class="date-month">${mon}</span>
+      </div>
+      <div class="date-line"></div>
+      <span class="match-count-badge">${matches.length}場</span>
+    </div>
+    <div class="matches-grid">`;
+
+    matches.sort((a, b) => a.time.localeCompare(b.time)).forEach(m => {
+      const isTbd = m.home === '待定';
+      const homeCode = FLAGS[m.home];
+      const awayCode = FLAGS[m.away];
+      const homeFlag = homeCode ? `<span class="fi fi-${homeCode}"></span>` : `<span class="fi-placeholder"></span>`;
+      const awayFlag = awayCode ? `<span class="fi fi-${awayCode}"></span>` : `<span class="fi-placeholder"></span>`;
+      html += `<div class="match-card${isTbd ? ' tbd-card' : ''}">
+        <div class="match-time"><span class="match-time-icon">🕐</span>${m.time}</div>
+        <div class="match-teams">
+          <div class="team-block">
+            <span class="team-flag">${homeFlag}</span>
+            <span class="team-name">${m.home}</span>
+          </div>
+          <span class="vs-badge">VS</span>
+          <div class="team-block">
+            <span class="team-flag">${awayFlag}</span>
+            <span class="team-name">${m.away}</span>
+          </div>
+        </div>
+      </div>`;
+    });
+
+    html += `</div></div>`;
+  });
+
+  if (!html) {
+    html = '<p class="no-match">此階段尚無確定對戰資訊</p>';
+  }
+  body.innerHTML = html;
+}
+
+renderSchedule();
+</script>
+</body>
+</html>
