@@ -225,6 +225,91 @@ body {
   margin-top: 2px;
 }
 
+/* ── COUNTDOWN ── */
+.countdown {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  position: relative;
+}
+
+.countdown-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.countdown-label .live-dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #ff5b5b;
+  box-shadow: 0 0 0 0 rgba(255,91,91,0.7);
+  animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(255,91,91,0.7); }
+  70%  { box-shadow: 0 0 0 8px rgba(255,91,91,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,91,91,0); }
+}
+
+.countdown-digits {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  position: relative;
+}
+
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.countdown-num {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(32px, 9vw, 52px);
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.countdown-unit-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 8px;
+  letter-spacing: 0.1em;
+}
+
+.countdown-sep {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(24px, 7vw, 40px);
+  color: rgba(255,255,255,0.25);
+  line-height: 1;
+  padding-top: 4px;
+  font-weight: 300;
+  user-select: none;
+}
+
+.countdown.is-live .countdown-num { color: #ff5b5b; }
+.countdown.is-live .countdown-label .live-dot { background: #2ecc71; box-shadow: 0 0 0 0 rgba(46,204,113,0.7); animation: none; }
+
+@media (max-width: 480px) {
+  .countdown-digits { gap: 2px; }
+  .countdown-unit-label { font-size: 10px; margin-top: 6px; }
+}
+
 /* ── FILTER TABS ── */
 .filter-bar {
   display: flex;
@@ -545,6 +630,31 @@ body {
         <div class="hero-stat-label">賽程天數</div>
       </div>
     </div>
+
+    <div class="countdown" id="countdown">
+      <div class="countdown-label" id="cd-label"><span class="live-dot"></span>距離開幕首戰</div>
+      <div class="countdown-digits">
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cd-days">--</span>
+          <span class="countdown-unit-label">天</span>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cd-hours">--</span>
+          <span class="countdown-unit-label">時</span>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cd-minutes">--</span>
+          <span class="countdown-unit-label">分</span>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cd-seconds">--</span>
+          <span class="countdown-unit-label">秒</span>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="filter-bar">
@@ -802,6 +912,45 @@ function renderSchedule() {
     html = '<p class="no-match">此階段尚無確定對戰資訊</p>';
   }
   body.innerHTML = html;
+}
+
+// ── COUNTDOWN ──
+// 開賽首戰：2026-06-12 03:00 台灣時間（UTC+8） 墨西哥 vs 南非
+const KICKOFF_TS = new Date('2026-06-12T03:00:00+08:00').getTime();
+const cdEl    = document.getElementById('countdown');
+const cdLabel = document.getElementById('cd-label');
+const cdDays  = document.getElementById('cd-days');
+const cdHours = document.getElementById('cd-hours');
+const cdMins  = document.getElementById('cd-minutes');
+const cdSecs  = document.getElementById('cd-seconds');
+
+function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+function updateCountdown() {
+  const diff = KICKOFF_TS - Date.now();
+  if (diff <= 0) {
+    cdEl.classList.add('is-live');
+    cdLabel.innerHTML = '<span class="live-dot"></span>賽事已開打';
+    cdDays.textContent  = '00';
+    cdHours.textContent = '00';
+    cdMins.textContent  = '00';
+    cdSecs.textContent  = '00';
+    return true;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  cdDays.textContent  = pad2(d);
+  cdHours.textContent = pad2(h);
+  cdMins.textContent  = pad2(m);
+  cdSecs.textContent  = pad2(s);
+  return false;
+}
+
+const cdDone = updateCountdown();
+if (!cdDone) {
+  setInterval(updateCountdown, 1000);
 }
 
 renderSchedule();
