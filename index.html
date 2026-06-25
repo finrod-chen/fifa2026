@@ -1499,23 +1499,40 @@ async function refreshScores() {
     const data = await res.json();
     if (!data.matches) return;
 
-    const byKey = {};
-    MATCHES.forEach(m => { byKey[m.date + ' ' + m.time] = m; });
+    // 同一天同一個時間可能有兩場（如 06/26 04:00 庫/象 + 厄/德），
+        // 用 (date, time) -> [m, m, ...] 才能正確 merge；之前 byKey 寫成單值，
+        // 第二個 entry 會被第一個 API response 反覆覆寫，導致渲染時 6 場變 3 場重複。
+        const byKey = {};
+        MATCHES.forEach(m => {
+          const k = m.date + ' ' + m.time;
+          if (!byKey[k]) byKey[k] = [];
+          byKey[k].push(m);
+        });
 
-    let changed = false;
-    data.matches.forEach(am => {
-      const m = byKey[am.date + ' ' + am.time];
-      if (!m) return;
-      if (am.id) m.id = am.id;
-      if (am.home && m.home !== am.home) { m.home = am.home; changed = true; }
-      if (am.away && m.away !== am.away) { m.away = am.away; changed = true; }
-      if (am.hs !== undefined && (m.hs !== am.hs || m.as !== am.as || !!m.live !== !!am.live)) {
-        m.hs = am.hs; m.as = am.as; changed = true;
-      }
-      if (!!m.aet !== !!am.aet) { m.aet = am.aet; changed = true; }
-      if (JSON.stringify(m.pk) !== JSON.stringify(am.pk)) { m.pk = am.pk; changed = true; }
-      if (!!m.live !== !!am.live) { m.live = am.live; changed = true; }
-    });
+        let changed = false;
+        data.matches.forEach(am => {
+          const candidates = byKey[am.date + ' ' + am.time];
+          if (!candidates || candidates.length === 0) return;
+          // 取第一個 home/away 還未對上的 entry；若已對上（API 二次確認）就跳過，
+          // 避免第二次 refresh 時把已正確的資料再覆寫成另一場同名同時間的對戰。
+          let m = null;
+          for (const c of candidates) {
+            if ((!am.home || c.home === am.home) && (!am.away || c.away === am.away)) {
+              m = c;
+              break;
+            }
+          }
+          if (!m) m = candidates[0]; // 找不到對上的就取第一個 (fallback)
+          if (am.id) m.id = am.id;
+          if (am.home && m.home !== am.home) { m.home = am.home; changed = true; }
+          if (am.away && m.away !== am.away) { m.away = am.away; changed = true; }
+          if (am.hs !== undefined && (m.hs !== am.hs || m.as !== am.as || !!m.live !== !!am.live)) {
+            m.hs = am.hs; m.as = am.as; changed = true;
+          }
+          if (!!m.aet !== !!am.aet) { m.aet = am.aet; changed = true; }
+          if (JSON.stringify(m.pk) !== JSON.stringify(am.pk)) { m.pk = am.pk; changed = true; }
+          if (!!m.live !== !!am.live) { m.live = am.live; changed = true; }
+        });
     if (changed) renderSchedule();
     maybeOpenFromHash();
   } catch (e) { /* 離線或 API 暫時失效：維持現有畫面 */ }
@@ -1667,26 +1684,59 @@ const QUALIFY_RULES = {
   ADVANCE_BEST_3RD: 8,      // 8 個最佳第 3 名
 };
 
-function qualifyStatus(group) {
-  // group.rows = [{pos, team, played, pts, ...}]
+function qualifyStatus(group, best3InZone) {
+  // group: [{pos, team, played, pts, gd, gf, ...}]
+  // best3InZone: { inZone: Set<teamName>, cutoff: {pts, gd} | null }
+  //   inZone — 已在最佳第 3 名晉級區 (FIFA 規則下排前 8) 的隊伍
+  //   cutoff — 第 8 名當前的 pts/gd (給未踢完的組用)
   if (!group || group.length < 4) return { rows: [], qualified: 0, contender: 0, eliminated: 0 };
   const sorted = [...group].sort((a, b) => a.pos - b.pos);
-  const remGames = 3 - sorted[0].played;  // 每隊小組賽最多 3 場
+  const remGames = 3 - sorted[0].played;
+  const r3 = sorted[2];
+  const r4 = sorted[3];
+  const r3InZone = best3InZone ? best3InZone.inZone.has(r3.team) : false;
   let qualified = 0, contender = 0, eliminated = 0;
   const rows = sorted.map(r => {
     let s;
     if (remGames === 0) {
-      // 小組賽已踢完 → 直接看排名（API 已算好 pos）
-      s = r.pos <= 2 ? 'qualified' : 'eliminated';
+      // 小組賽已踢完
+      if (r.pos <= 2) s = 'qualified';
+      else if (r.pos === 3) s = r3InZone ? 'contender' : 'eliminated';
+      else s = 'eliminated';
     } else if (r.pos <= 2) {
-      // 第 1/2 名：當前積分 > 第 3 名當前積分 + 剩餘最高分，才算穩晉
-      const p3 = sorted[2].pts;
-      s = r.pts > p3 + remGames * 3 ? 'qualified' : 'contender';
-    } else {
-      // 第 3/4 名：最高可能分 < 第 2 名當前分，才算淘汰
-      const p2 = sorted[1].pts;
+      // 第 1/2 名未踢完: 穩晉 = pts > r3 最高可能分
+      s = r.pts > r3.pts + remGames * 3 ? 'qualified' : 'contender';
+    } else if (r.pos === 3) {
+      // 第 3 名未踢完: 看 max_pts 是否還能擠進最佳第 3 名 8 個名額
       const maxPts = r.pts + remGames * 3;
-      s = maxPts < p2 ? 'eliminated' : 'contender';
+      if (best3InZone && best3InZone.cutoff) {
+        const c = best3InZone.cutoff;
+        // cutoff.maxPts 是第 8 名的最高可能分 (已踢完組=真實值, 未踢完組=max)
+        // max_pts > cutoff.maxPts → 嚴格有擠進空間
+        // max_pts === cutoff.maxPts 時要比 GD, GF (FIFA tie-breaker)
+        if (maxPts > c.maxPts) {
+          s = 'contender';
+        } else if (maxPts === c.maxPts) {
+          if (r.gd > c.gd) s = 'contender';
+          else if (r.gd === c.gd && (r.gf || 0) >= (c.gf || 0)) s = 'contender';
+          else s = 'eliminated';
+        } else {
+          s = 'eliminated';
+        }
+      } else {
+        // fallback
+        const p2 = sorted[1].pts;
+        s = maxPts < p2 ? 'eliminated' : 'contender';
+      }
+    } else {
+      // 第 4 名: 若 r3 還有機會 (在最佳第 3 名晉級區或可追) → contender
+      if (r3InZone) {
+        s = 'contender';
+      } else if (remGames > 0 && r.pts + remGames * 3 >= r3.pts) {
+        s = 'contender';
+      } else {
+        s = 'eliminated';
+      }
     }
     if (s === 'qualified') qualified++;
     else if (s === 'eliminated') eliminated++;
@@ -1718,6 +1768,25 @@ async function loadStandings() {
   }
 }
 
+// 計算 12 組第 3 名按 FIFA 規則排序後，落在前 8 晉級區的隊伍名稱 set。
+// 用來給 qualifyStatus 判斷「組內第 3 名是否還能透過最佳第 3 名晉級」用。
+function computeBest3InZone(groups) {
+  const rows = [];
+  Object.keys(groups).sort().forEach(gk => {
+    const table = groups[gk] || [];
+    if (table.length < 3) return;
+    rows.push({ ...table[2], letter: gk.replace('GROUP_', '') });
+  });
+  rows.sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf);
+  const inZone = new Set();
+  let cutoff = null;
+  rows.forEach((r, idx) => {
+    if (idx < 8) inZone.add(r.team);
+    if (idx === 7) cutoff = { pts: r.pts, gd: r.gd, gf: r.gf, maxPts: r.pts + (3 - r.played) * 3 };
+  });
+  return { inZone, cutoff };
+}
+
 function renderStandings(groups) {
   const grid = document.getElementById('standings-grid');
   if (!grid) return;
@@ -1726,9 +1795,11 @@ function renderStandings(groups) {
     grid.innerHTML = `<div class="standings-loading">尚無資料</div>`;
     return;
   }
-  const totalQ = keys.reduce((sum, k) => sum + qualifyStatus(groups[k]).qualified, 0);
+  // 先算最佳第 3 名晉級區，給 qualifyStatus 參考用
+  const best3InZone = computeBest3InZone(groups);
+  const totalQ = keys.reduce((sum, k) => sum + qualifyStatus(groups[k], best3InZone).qualified, 0);
   grid.innerHTML = keys.map(gk => {
-    const g = qualifyStatus(groups[gk]);
+    const g = qualifyStatus(groups[gk], best3InZone);
     const label = gk.replace('GROUP_', '');
     return `
     <div class="group-card">
