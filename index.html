@@ -5,6 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>2026國際足總世界盃賽程表</title>
 <meta name="description" content="2026 FIFA 世界盃完整賽程，台灣時間（UTC+8）">
+<link rel="canonical" href="https://fifa2026.calcnest.tw/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2026 世界盃賽程表">
+<meta property="og:title" content="2026 國際足總世界盃賽程表">
+<meta property="og:description" content="2026 FIFA 世界盃完整賽程與即時比分，台灣時間（UTC+8）。48 隊、104 場、39 天一次掌握。">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://fifa2026.calcnest.tw/">
+<meta property="og:image" content="https://fifa2026.calcnest.tw/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2026 國際足總世界盃賽程表">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 國際足總世界盃賽程表">
+<meta name="twitter:description" content="2026 FIFA 世界盃完整賽程與即時比分，台灣時間（UTC+8）。48 隊、104 場、39 天一次掌握。">
+<meta name="twitter:image" content="https://fifa2026.calcnest.tw/og-image.png">
+
 <meta name="theme-color" content="#0a1628">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -225,91 +245,6 @@ body {
   margin-top: 2px;
 }
 
-/* ── COUNTDOWN ── */
-.countdown {
-  margin-top: 22px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(255,255,255,0.1);
-  position: relative;
-}
-
-.countdown-label {
-  font-size: 11px;
-  color: rgba(255,255,255,0.45);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: 14px;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.countdown-label .live-dot {
-  display: inline-block;
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: #ff5b5b;
-  box-shadow: 0 0 0 0 rgba(255,91,91,0.7);
-  animation: pulse 1.6s infinite;
-}
-
-@keyframes pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(255,91,91,0.7); }
-  70%  { box-shadow: 0 0 0 8px rgba(255,91,91,0); }
-  100% { box-shadow: 0 0 0 0 rgba(255,91,91,0); }
-}
-
-.countdown-digits {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  position: relative;
-}
-
-.countdown-unit {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex: 1;
-  min-width: 0;
-}
-
-.countdown-num {
-  font-family: 'Noto Serif TC', serif;
-  font-size: clamp(32px, 9vw, 52px);
-  font-weight: 700;
-  color: var(--gold);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-}
-
-.countdown-unit-label {
-  font-size: 11px;
-  color: rgba(255,255,255,0.5);
-  margin-top: 8px;
-  letter-spacing: 0.1em;
-}
-
-.countdown-sep {
-  font-family: 'Noto Serif TC', serif;
-  font-size: clamp(24px, 7vw, 40px);
-  color: rgba(255,255,255,0.25);
-  line-height: 1;
-  padding-top: 4px;
-  font-weight: 300;
-  user-select: none;
-}
-
-.countdown.is-live .countdown-num { color: #ff5b5b; }
-.countdown.is-live .countdown-label .live-dot { background: #2ecc71; box-shadow: 0 0 0 0 rgba(46,204,113,0.7); animation: none; }
-
-@media (max-width: 480px) {
-  .countdown-digits { gap: 2px; }
-  .countdown-unit-label { font-size: 10px; margin-top: 6px; }
-}
-
 /* ── FILTER TABS ── */
 .filter-bar {
   display: flex;
@@ -340,6 +275,491 @@ body {
   background: var(--navy);
   color: white;
   border-color: var(--navy);
+}
+
+/* ── STANDINGS BOARD ── */
+.standings-board {
+  margin-bottom: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 14px 18px;
+}
+
+.standings-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.standings-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.standings-title-icon { font-size: 18px; }
+
+.standings-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-left: auto;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin: 0 4px 0 8px;
+  vertical-align: middle;
+}
+.legend-dot:first-of-type { margin-left: 0; }
+
+.legend-q { background: #2ea043; }
+.legend-c { background: #d4a017; }
+.legend-e { background: #9a9590; }
+
+.standings-updated {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  text-align: right;
+  margin-top: -2px;
+}
+
+.standings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.standings-loading,
+.standings-error {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 24px 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.standings-error { color: #c1392b; }
+
+.group-card {
+  background: var(--surface2);
+  border-radius: var(--radius-md);
+  padding: 10px 10px 8px;
+  border: 1px solid var(--border);
+}
+
+.group-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.group-card-label {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.group-card-count {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.group-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.group-table tr {
+  transition: background 0.15s;
+}
+
+.group-table td {
+  padding: 4px 2px;
+  vertical-align: middle;
+}
+
+.cell-pos {
+  width: 18px;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.cell-team {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.cell-flag {
+  width: 16px;
+  height: 12px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.cell-flag .fi { width: 16px; height: 12px; border-radius: 2px; }
+.cell-flag .fi-placeholder {
+  display: inline-block;
+  width: 16px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--border-mid);
+}
+
+.cell-name {
+  font-size: 12px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cell-pts {
+  width: 28px;
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.cell-gd {
+  width: 30px;
+  text-align: right;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.cell-status {
+  width: 62px;
+  text-align: right;
+  padding-right: 4px !important;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+
+.status-qualified {
+  background: rgba(46, 160, 67, 0.12);
+  color: #1f7a37;
+}
+.status-contender {
+  background: rgba(212, 160, 23, 0.14);
+  color: #8a6810;
+}
+.status-eliminated {
+  background: rgba(154, 149, 144, 0.16);
+  color: var(--text-muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  .status-qualified { background: rgba(46, 160, 67, 0.18); color: #6fcf80; }
+  .status-contender { background: rgba(212, 160, 23, 0.18); color: #e8c25a; }
+  .status-eliminated { background: rgba(154, 149, 144, 0.18); color: #8a8580; }
+  .group-card-label { color: var(--gold); }
+}
+
+.group-summary {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: right;
+}
+.group-summary strong {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  margin: 0 2px;
+}
+
+/* ── BEST 3RD PLACE CANDIDATES ── */
+.best-thirds {
+  margin-bottom: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 14px 18px;
+}
+
+.best-thirds-header {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.best-thirds-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.best-thirds-icon { font-size: 18px; }
+
+.best-thirds-rules {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.best-thirds-rules strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.best-thirds-sep {
+  display: inline-block;
+  margin: 0 4px;
+  color: var(--text-muted);
+}
+
+.best-thirds-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.third-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.third-section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+  padding: 0 2px;
+}
+
+.third-section-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+
+.tag-q {
+  background: rgba(46, 160, 67, 0.14);
+  color: #1f7a37;
+}
+
+.tag-e {
+  background: rgba(154, 149, 144, 0.18);
+  color: var(--text-muted);
+}
+
+.third-section-meta {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.third-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 0;
+}
+
+.third-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.third-row {
+  display: grid;
+  grid-template-columns: 24px 20px 1fr auto auto auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  transition: background 0.12s;
+}
+
+.third-row:hover {
+  background: var(--bg);
+}
+
+.third-row.third-eliminated {
+  opacity: 0.55;
+}
+
+.third-rank {
+  font-weight: 700;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  font-size: 11px;
+}
+
+.third-row.third-qualified .third-rank { color: #1f7a37; }
+.third-row.third-borderline .third-rank { color: #8a6810; }
+
+.third-flag {
+  width: 20px;
+  height: 14px;
+  display: inline-block;
+}
+.third-flag .fi {
+  width: 20px;
+  height: 14px;
+  border-radius: 2px;
+}
+.third-flag .fi-placeholder {
+  width: 20px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--border-mid);
+}
+
+.third-team {
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.third-group {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  padding: 1px 5px;
+  background: var(--surface2);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.third-pts {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  font-size: 13px;
+  min-width: 32px;
+  text-align: right;
+}
+
+.third-pts-unit {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-left: 1px;
+}
+
+.third-gd {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  min-width: 32px;
+  text-align: right;
+}
+
+.third-path {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.third-path-label {
+  margin-right: 2px;
+}
+
+.opp-chip {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  line-height: 18px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--gold-light);
+  color: var(--gold);
+  border: 1px solid var(--gold-border);
+  border-radius: 4px;
+}
+
+.third-footnote {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+@media (prefers-color-scheme: dark) {
+  .opp-chip {
+    background: rgba(212, 160, 23, 0.12);
+    color: #e8c25a;
+    border-color: rgba(212, 160, 23, 0.3);
+  }
+  .tag-q { background: rgba(46, 160, 67, 0.22); color: #6fcf80; }
+}
+
+@media (max-width: 640px) {
+  .third-row {
+    grid-template-columns: 20px 18px 1fr auto auto;
+    gap: 6px;
+    padding: 5px 6px;
+  }
+  .third-path { display: none; }
+}
+
+@media (max-width: 480px) {
+  .standings-grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); }
+  .standings-legend { font-size: 10px; }
+  .cell-name { font-size: 11px; }
+  .best-thirds-rules { font-size: 10px; }
+  .third-team { font-size: 11px; }
+  .third-pts { font-size: 12px; }
 }
 
 /* ── DATE SECTIONS ── */
@@ -516,6 +936,142 @@ body {
 
 .score-dash { color: var(--text-muted); font-weight: 400; margin: 0 3px; }
 
+.score-badge.live { color: #e03131; }
+
+.live-note {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  color: #e03131 !important;
+}
+
+.live-note .live-dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #e03131;
+  animation: live-pulse 1.6s infinite;
+}
+
+@keyframes live-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(224,49,49,0.6); }
+  70%  { box-shadow: 0 0 0 7px rgba(224,49,49,0); }
+  100% { box-shadow: 0 0 0 0 rgba(224,49,49,0); }
+}
+
+/* ── 比賽詳情彈窗 ── */
+.match-card.clickable { cursor: pointer; }
+
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(10,22,40,0.55);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+
+.modal-panel {
+  background: var(--surface);
+  width: 100%; max-width: 440px;
+  max-height: 86vh; overflow-y: auto;
+  border-radius: 20px 20px 0 0;
+  border: 1px solid var(--border-mid);
+  padding: 18px 22px 26px;
+  position: relative;
+  animation: modal-in 0.18s ease-out;
+}
+
+@keyframes modal-in {
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+@media (min-width: 600px) {
+  .modal-overlay { align-items: center; padding: 24px; }
+  .modal-panel { border-radius: var(--radius-lg); }
+}
+
+.modal-close {
+  position: absolute; top: 14px; right: 14px;
+  width: 30px; height: 30px;
+  border: none; border-radius: 50%;
+  background: var(--surface2);
+  color: var(--text-secondary);
+  font-size: 16px; line-height: 1;
+  cursor: pointer;
+}
+.modal-close:hover { color: var(--text-primary); }
+
+.modal-stage {
+  font-size: 12px; font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  margin-bottom: 2px;
+}
+
+.modal-datetime { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
+
+.modal-teams {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.modal-team { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.modal-team .fi { font-size: 34px; border-radius: 4px; }
+.modal-team-name { font-size: 14px; font-weight: 700; }
+.modal-team.winner .modal-team-name { color: var(--gold); }
+
+.modal-score {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 34px; font-weight: 700;
+  white-space: nowrap;
+}
+.modal-score.live { color: #e03131; }
+.modal-score .score-dash { margin: 0 6px; }
+
+.modal-status {
+  text-align: center;
+  font-size: 12px; font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+.modal-status.live { color: #e03131; }
+
+.modal-info {
+  border-top: 1px solid var(--border);
+  padding: 10px 0;
+  font-size: 13px;
+}
+.modal-info-row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.modal-info-row .k { color: var(--text-muted); flex-shrink: 0; }
+.modal-info-row .v { text-align: right; }
+
+.modal-standings { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 2px; }
+.modal-standings-title { font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 8px; }
+
+.standings-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.standings-table th {
+  font-weight: 500; color: var(--text-muted);
+  text-align: center; padding: 3px 4px;
+  border-bottom: 1px solid var(--border);
+}
+.standings-table th.t, .standings-table td.t { text-align: left; }
+.standings-table td { text-align: center; padding: 5px 4px; border-bottom: 1px solid var(--border); }
+.standings-table tr:last-child td { border-bottom: none; }
+.standings-table tr.hl td { color: var(--gold); font-weight: 700; }
+
+.modal-footer { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 14px; text-align: center; }
+.modal-google-link {
+  font-size: 13px; font-weight: 600;
+  color: var(--text-secondary); text-decoration: none;
+}
+.modal-google-link:hover { color: var(--gold); }
+
+.modal-loading { text-align: center; font-size: 12px; color: var(--text-muted); padding: 10px 0; }
+
 .team-block.winner .team-name { color: var(--gold); font-weight: 700; }
 
 .pk-note {
@@ -630,31 +1186,6 @@ body {
         <div class="hero-stat-label">賽程天數</div>
       </div>
     </div>
-
-    <div class="countdown" id="countdown">
-      <div class="countdown-label" id="cd-label"><span class="live-dot"></span>距離開幕首戰</div>
-      <div class="countdown-digits">
-        <div class="countdown-unit">
-          <span class="countdown-num" id="cd-days">--</span>
-          <span class="countdown-unit-label">天</span>
-        </div>
-        <span class="countdown-sep">:</span>
-        <div class="countdown-unit">
-          <span class="countdown-num" id="cd-hours">--</span>
-          <span class="countdown-unit-label">時</span>
-        </div>
-        <span class="countdown-sep">:</span>
-        <div class="countdown-unit">
-          <span class="countdown-num" id="cd-minutes">--</span>
-          <span class="countdown-unit-label">分</span>
-        </div>
-        <span class="countdown-sep">:</span>
-        <div class="countdown-unit">
-          <span class="countdown-num" id="cd-seconds">--</span>
-          <span class="countdown-unit-label">秒</span>
-        </div>
-      </div>
-    </div>
   </div>
 
   <div class="filter-bar">
@@ -666,6 +1197,41 @@ body {
     <button class="phase-tab" onclick="filterPhase('sf', this)">準決賽</button>
     <button class="phase-tab" onclick="filterPhase('final', this)">決賽</button>
   </div>
+
+  <section class="standings-board" id="standings-board" aria-label="分組晉級狀態">
+    <div class="standings-header">
+      <div class="standings-title">
+        <span class="standings-title-icon">📊</span>
+        <span>分組晉級狀態</span>
+      </div>
+      <div class="standings-legend">
+        <span class="legend-dot legend-q"></span>已晉級
+        <span class="legend-dot legend-c"></span>還有機會
+        <span class="legend-dot legend-e"></span>已淘汰
+      </div>
+      <div class="standings-updated" id="standings-updated"></div>
+    </div>
+    <div class="standings-grid" id="standings-grid">
+      <div class="standings-loading">載入中…</div>
+    </div>
+  </section>
+
+  <section class="best-thirds" id="best-thirds" aria-label="最佳小組第三名候選">
+    <div class="best-thirds-header">
+      <div class="best-thirds-title">
+        <span class="best-thirds-icon">🎯</span>
+        <span>最佳小組第三名候選</span>
+      </div>
+      <div class="best-thirds-rules">
+        排名依序：<strong>積分</strong> → <strong>淨勝球</strong> → <strong>總進球數</strong>
+        <span class="best-thirds-sep">·</span>
+        取前 8 名晉級
+      </div>
+    </div>
+    <div class="best-thirds-list" id="best-thirds-list">
+      <div class="standings-loading">載入中…</div>
+    </div>
+  </section>
 
   <div id="schedule-body"></div>
 
@@ -683,6 +1249,10 @@ body {
     </a>
     <p class="footer-note">時間均為台灣時間（UTC+8）· 賽程資訊僅供參考</p>
   </footer>
+</div>
+
+<div class="modal-overlay" id="match-modal" role="dialog" aria-modal="true">
+  <div class="modal-panel" id="modal-panel"></div>
 </div>
 
 <script>
@@ -703,7 +1273,7 @@ const WEEKDAYS = ['日','一','二','三','四','五','六'];
 const MONTHS = ['','1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
 
 const MATCHES = [
-  {date:'2026-06-12',time:'03:00',home:'墨西哥',away:'南非',phase:'group'},
+  {date:'2026-06-12',time:'03:00',home:'墨西哥',away:'南非',phase:'group', hs:2, as:0},
   {date:'2026-06-12',time:'10:00',home:'韓國',away:'捷克',phase:'group'},
   {date:'2026-06-13',time:'03:00',home:'加拿大',away:'波赫',phase:'group'},
   {date:'2026-06-13',time:'09:00',home:'美國',away:'巴拉圭',phase:'group'},
@@ -819,12 +1389,14 @@ const STAGE_BANNERS = {
 };
 
 // ── 賽果 ──
-// 開賽後在上方 MATCHES 各場物件補上真實比數即可自動顯示，例如：
-//   {date:'2026-06-12',time:'03:00',home:'墨西哥',away:'南非',phase:'group', hs:2, as:1}
-//   hs / as     雙方最終比數（含延長賽）
+// 比分由 /api/scores（Cloudflare Pages Function → football-data.org）每分鐘自動更新，
+// 以「date + time」對應上方 MATCHES 各場次，欄位格式：
+//   hs / as     雙方比數（含延長賽；進行中為即時比分）
 //   aet: true   經延長賽分出勝負 → 顯示「延長賽 AET」
 //   pk: {h, a}  PK 大戰比分      → 顯示「延長賽 · PK h-a」
-// 未填比數的場次維持顯示「VS」。
+//   live: true  比賽進行中       → 紅字比分 + LIVE 標示
+// 淘汰賽對戰確定後，「待定」也會自動帶入隊伍名。
+// MATCHES 內手動填的比數僅作為 API 失效時的靜態備援。
 
 let currentPhase = 'all';
 
@@ -876,19 +1448,20 @@ function renderSchedule() {
 
       const hasScore = m.hs !== undefined;
       let homeWin = false, awayWin = false;
-      if (hasScore) {
+      if (hasScore && !m.live) {
         if (m.pk) { homeWin = m.pk.h > m.pk.a; awayWin = !homeWin; }
         else if (m.hs > m.as) homeWin = true;
         else if (m.as > m.hs) awayWin = true;
       }
       const center = hasScore
-        ? `<span class="score-badge">${m.hs}<span class="score-dash">-</span>${m.as}</span>`
+        ? `<span class="score-badge${m.live ? ' live' : ''}">${m.hs}<span class="score-dash">-</span>${m.as}</span>`
         : `<span class="vs-badge">VS</span>`;
       const pkNote = m.pk
         ? `<div class="pk-note">延長賽 · PK ${m.pk.h} - ${m.pk.a}</div>`
-        : (m.aet ? `<div class="pk-note">延長賽 AET</div>` : '');
+        : (m.aet ? `<div class="pk-note">延長賽 AET</div>`
+        : (m.live ? `<div class="pk-note live-note"><span class="live-dot"></span>比賽進行中</div>` : ''));
 
-      html += `<div class="match-card${isTbd ? ' tbd-card' : ''}">
+      html += `<div class="match-card${isTbd ? ' tbd-card' : ' clickable'}"${isTbd ? '' : ` onclick="openMatch('${m.date} ${m.time}')"`}>
         <div class="match-time"><span class="match-time-icon">🕐</span>${m.time}</div>
         <div class="match-teams">
           <div class="team-block${homeWin ? ' winner' : ''}">
@@ -914,46 +1487,413 @@ function renderSchedule() {
   body.innerHTML = html;
 }
 
-// ── COUNTDOWN ──
-// 開賽首戰：2026-06-12 03:00 台灣時間（UTC+8） 墨西哥 vs 南非
-const KICKOFF_TS = new Date('2026-06-12T03:00:00+08:00').getTime();
-const cdEl    = document.getElementById('countdown');
-const cdLabel = document.getElementById('cd-label');
-const cdDays  = document.getElementById('cd-days');
-const cdHours = document.getElementById('cd-hours');
-const cdMins  = document.getElementById('cd-minutes');
-const cdSecs  = document.getElementById('cd-seconds');
-
-function pad2(n) { return n < 10 ? '0' + n : String(n); }
-
-function updateCountdown() {
-  const diff = KICKOFF_TS - Date.now();
-  if (diff <= 0) {
-    cdEl.classList.add('is-live');
-    cdLabel.innerHTML = '<span class="live-dot"></span>賽事已開打';
-    cdDays.textContent  = '00';
-    cdHours.textContent = '00';
-    cdMins.textContent  = '00';
-    cdSecs.textContent  = '00';
-    return true;
-  }
-  const d = Math.floor(diff / 86400000);
-  const h = Math.floor((diff % 86400000) / 3600000);
-  const m = Math.floor((diff % 3600000) / 60000);
-  const s = Math.floor((diff % 60000) / 1000);
-  cdDays.textContent  = pad2(d);
-  cdHours.textContent = pad2(h);
-  cdMins.textContent  = pad2(m);
-  cdSecs.textContent  = pad2(s);
-  return false;
-}
-
-const cdDone = updateCountdown();
-if (!cdDone) {
-  setInterval(updateCountdown, 1000);
-}
-
 renderSchedule();
+
+// ── 比分自動更新 ──
+// 每 60 秒向 /api/scores 取得最新賽果（伺服器端有 60 秒邊緣快取），
+// 以「date + time」合併進 MATCHES 後重新渲染；失敗時保留現有靜態資料。
+async function refreshScores() {
+  try {
+    const res = await fetch('/api/scores', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data.matches) return;
+
+    const byKey = {};
+    MATCHES.forEach(m => { byKey[m.date + ' ' + m.time] = m; });
+
+    let changed = false;
+    data.matches.forEach(am => {
+      const m = byKey[am.date + ' ' + am.time];
+      if (!m) return;
+      if (am.id) m.id = am.id;
+      if (am.home && m.home !== am.home) { m.home = am.home; changed = true; }
+      if (am.away && m.away !== am.away) { m.away = am.away; changed = true; }
+      if (am.hs !== undefined && (m.hs !== am.hs || m.as !== am.as || !!m.live !== !!am.live)) {
+        m.hs = am.hs; m.as = am.as; changed = true;
+      }
+      if (!!m.aet !== !!am.aet) { m.aet = am.aet; changed = true; }
+      if (JSON.stringify(m.pk) !== JSON.stringify(am.pk)) { m.pk = am.pk; changed = true; }
+      if (!!m.live !== !!am.live) { m.live = am.live; changed = true; }
+    });
+    if (changed) renderSchedule();
+    maybeOpenFromHash();
+  } catch (e) { /* 離線或 API 暫時失效：維持現有畫面 */ }
+}
+
+refreshScores();
+setInterval(refreshScores, 60000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) refreshScores();
+});
+
+// ── 比賽詳情彈窗 ──
+// 點擊卡片開啟；基本資訊立即顯示，詳情（半場比分、主審）與小組積分榜
+// 從 /api/match/:id 與 /api/standings 並行載入後補上。
+// 網址 hash（#m+比賽ID）支援深連結，可直接分享單場比賽。
+const PHASE_ZH = { group:'小組賽', r32:'三十二強', r16:'十六強', qf:'四分之一決賽', sf:'準決賽', final:'決賽' };
+const STATUS_ZH = {
+  TIMED:'未開賽', SCHEDULED:'未開賽', IN_PLAY:'比賽進行中', PAUSED:'中場休息',
+  FINISHED:'已完賽', SUSPENDED:'比賽暫停', POSTPONED:'延期', CANCELLED:'取消', AWARDED:'判定結果',
+};
+
+const modalEl = document.getElementById('match-modal');
+const panelEl = document.getElementById('modal-panel');
+
+function openMatch(key) {
+  const m = MATCHES.find(x => x.date + ' ' + x.time === key);
+  if (!m || m.home === '待定') return;
+  renderModal(m, null, null);
+  modalEl.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (!m.id) return;
+  history.replaceState(null, '', '#m' + m.id);
+  const wantStandings = m.phase === 'group';
+  Promise.all([
+    fetch('/api/match/' + m.id).then(r => r.ok ? r.json() : null).catch(() => null),
+    wantStandings
+      ? fetch('/api/standings').then(r => r.ok ? r.json() : null).catch(() => null)
+      : Promise.resolve(null),
+  ]).then(([detail, standings]) => {
+    if (modalEl.classList.contains('open')) renderModal(m, detail, standings);
+  });
+}
+
+function closeMatch() {
+  modalEl.classList.remove('open');
+  document.body.style.overflow = '';
+  if (location.hash.startsWith('#m')) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+}
+
+modalEl.addEventListener('click', e => { if (e.target === modalEl) closeMatch(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMatch(); });
+
+let hashChecked = false;
+function maybeOpenFromHash() {
+  if (hashChecked) return;
+  hashChecked = true;
+  const h = location.hash.match(/^#m(\d+)$/);
+  if (!h) return;
+  const m = MATCHES.find(x => x.id === Number(h[1]));
+  if (m && m.home !== '待定') openMatch(m.date + ' ' + m.time);
+}
+
+function renderModal(m, detail, standings) {
+  const d = new Date(m.date + 'T00:00:00');
+  const dateStr = `${d.getMonth() + 1}月${d.getDate()}日（${WEEKDAYS[d.getDay()]}）${m.time}`;
+  const stageLine = detail
+    ? detail.stage + (detail.group ? ' · ' + detail.group : '')
+    : (PHASE_ZH[m.phase] || '');
+
+  const homeCode = FLAGS[m.home], awayCode = FLAGS[m.away];
+  const hasScore = m.hs !== undefined;
+  let homeWin = false, awayWin = false;
+  if (hasScore && !m.live) {
+    if (m.pk) { homeWin = m.pk.h > m.pk.a; awayWin = !homeWin; }
+    else if (m.hs > m.as) homeWin = true;
+    else if (m.as > m.hs) awayWin = true;
+  }
+  const center = hasScore
+    ? `<span class="modal-score${m.live ? ' live' : ''}">${m.hs}<span class="score-dash">-</span>${m.as}</span>`
+    : `<span class="modal-score" style="color:var(--text-muted)">VS</span>`;
+
+  const statusTxt = detail
+    ? (STATUS_ZH[detail.status] || detail.status)
+    : (m.live ? '比賽進行中' : (hasScore ? '已完賽' : '未開賽'));
+  const extras = [];
+  if (m.aet) extras.push('延長賽 AET');
+  if (m.pk) extras.push(`PK ${m.pk.h} - ${m.pk.a}`);
+  if (hasScore && detail && detail.halfTime && detail.halfTime.home !== null) {
+    extras.push(`半場 ${detail.halfTime.home} - ${detail.halfTime.away}`);
+  }
+  const statusLine = `<div class="modal-status${m.live ? ' live' : ''}">${statusTxt}${extras.length ? ' · ' + extras.join(' · ') : ''}</div>`;
+
+  let info = '';
+  if (detail) {
+    const rows = [];
+    if (detail.referee) {
+      rows.push(['主審', detail.referee.name + (detail.referee.nationality ? `（${detail.referee.nationality}）` : '')]);
+    }
+    if (detail.venue) rows.push(['場地', detail.venue]);
+    if (detail.matchday && m.phase === 'group') rows.push(['小組賽輪次', `第 ${detail.matchday} 輪`]);
+    if (rows.length) {
+      info = `<div class="modal-info">${rows.map(r =>
+        `<div class="modal-info-row"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`).join('')}</div>`;
+    }
+  } else if (m.id) {
+    info = `<div class="modal-loading">載入詳細資料中…</div>`;
+  }
+
+  let st = '';
+  if (standings && detail && detail.groupKey && standings.groups[detail.groupKey]) {
+    const rows = standings.groups[detail.groupKey];
+    st = `<div class="modal-standings"><div class="modal-standings-title">${detail.group}積分榜</div>
+      <table class="standings-table">
+        <tr><th>#</th><th class="t">隊伍</th><th>賽</th><th>勝</th><th>和</th><th>負</th><th>淨</th><th>積分</th></tr>
+        ${rows.map(r => `<tr${r.team === m.home || r.team === m.away ? ' class="hl"' : ''}>
+          <td>${r.pos}</td><td class="t">${r.team}</td><td>${r.played}</td><td>${r.won}</td>
+          <td>${r.draw}</td><td>${r.lost}</td><td>${r.gd > 0 ? '+' + r.gd : r.gd}</td><td>${r.pts}</td>
+        </tr>`).join('')}
+      </table></div>`;
+  }
+
+  const gq = encodeURIComponent('世界盃 ' + m.home + ' vs ' + m.away);
+  panelEl.innerHTML = `
+    <button class="modal-close" onclick="closeMatch()" aria-label="關閉">✕</button>
+    <div class="modal-stage">${stageLine}</div>
+    <div class="modal-datetime">${dateStr} · 台灣時間</div>
+    <div class="modal-teams">
+      <div class="modal-team${homeWin ? ' winner' : ''}">${homeCode ? `<span class="fi fi-${homeCode}"></span>` : ''}<span class="modal-team-name">${m.home}</span></div>
+      ${center}
+      <div class="modal-team${awayWin ? ' winner' : ''}">${awayCode ? `<span class="fi fi-${awayCode}"></span>` : ''}<span class="modal-team-name">${m.away}</span></div>
+    </div>
+    ${statusLine}
+    ${info}
+    ${st}
+    <div class="modal-footer"><a class="modal-google-link" target="_blank" rel="noopener" href="https://www.google.com/search?q=${gq}">在 Google 查看完整數據 ↗</a></div>`;
+}
+
+// ── 分組晉級狀態 ──
+// 從 /api/standings 抓 12 組即時積分榜；前端計算晉級/淘汰/還有機會 標記。
+// 規則：小組前 2 + 8 個最佳第 3 晉級 (共 32 隊)。
+// 「已晉級」= 第 1/2 名當前積分 > 第 3 名當前積分 + 剩餘場數 × 3
+// 「已淘汰」= 當前積分 + 剩餘場數 × 3 < 第 2 名當前積分
+// 「還有機會」= 其它
+const QUALIFY_RULES = {
+  GROUP_TOTAL: 12,
+  ADVANCE_DIRECT: 2,        // 每組前 2 直接晉級
+  ADVANCE_BEST_3RD: 8,      // 8 個最佳第 3 名
+};
+
+function qualifyStatus(group) {
+  // group.rows = [{pos, team, played, pts, ...}]
+  if (!group || group.length < 4) return { rows: [], qualified: 0, contender: 0, eliminated: 0 };
+  const sorted = [...group].sort((a, b) => a.pos - b.pos);
+  const remGames = 3 - sorted[0].played;  // 每隊小組賽最多 3 場
+  let qualified = 0, contender = 0, eliminated = 0;
+  const rows = sorted.map(r => {
+    let s;
+    if (remGames === 0) {
+      // 小組賽已踢完 → 直接看排名（API 已算好 pos）
+      s = r.pos <= 2 ? 'qualified' : 'eliminated';
+    } else if (r.pos <= 2) {
+      // 第 1/2 名：當前積分 > 第 3 名當前積分 + 剩餘最高分，才算穩晉
+      const p3 = sorted[2].pts;
+      s = r.pts > p3 + remGames * 3 ? 'qualified' : 'contender';
+    } else {
+      // 第 3/4 名：最高可能分 < 第 2 名當前分，才算淘汰
+      const p2 = sorted[1].pts;
+      const maxPts = r.pts + remGames * 3;
+      s = maxPts < p2 ? 'eliminated' : 'contender';
+    }
+    if (s === 'qualified') qualified++;
+    else if (s === 'eliminated') eliminated++;
+    else contender++;
+    return { ...r, status: s, remGames };
+  });
+  return { rows, qualified, contender, eliminated, remGames };
+}
+
+const STANDINGS_REFRESH_MS = 5 * 60 * 1000; // 5 分鐘，與 edge cache 一致
+let standingsTimer = null;
+
+async function loadStandings() {
+  const grid = document.getElementById('standings-grid');
+  const updatedEl = document.getElementById('standings-updated');
+  try {
+    const res = await fetch('/api/standings');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    renderStandings(data.groups || {});
+    if (data.updated && updatedEl) {
+      const t = new Date(data.updated);
+      const hh = String(t.getHours()).padStart(2, '0');
+      const mm = String(t.getMinutes()).padStart(2, '0');
+      updatedEl.textContent = `更新 ${hh}:${mm}`;
+    }
+  } catch (err) {
+    if (grid) grid.innerHTML = `<div class="standings-error">無法載入積分榜（${err.message}）</div>`;
+  }
+}
+
+function renderStandings(groups) {
+  const grid = document.getElementById('standings-grid');
+  if (!grid) return;
+  const keys = Object.keys(groups).sort();
+  if (keys.length === 0) {
+    grid.innerHTML = `<div class="standings-loading">尚無資料</div>`;
+    return;
+  }
+  const totalQ = keys.reduce((sum, k) => sum + qualifyStatus(groups[k]).qualified, 0);
+  grid.innerHTML = keys.map(gk => {
+    const g = qualifyStatus(groups[gk]);
+    const label = gk.replace('GROUP_', '');
+    return `
+    <div class="group-card">
+      <div class="group-card-head">
+        <span class="group-card-label">${label}</span>
+        <span class="group-card-count">${g.qualified} 晉級</span>
+      </div>
+      <table class="group-table">
+        ${g.rows.map(r => {
+          const code = FLAGS[r.team];
+          const flag = code ? `<span class="fi fi-${code}"></span>` : `<span class="fi-placeholder"></span>`;
+          return `
+          <tr class="row-${r.status}">
+            <td class="cell-pos">${r.pos}</td>
+            <td class="cell-team">
+              <span class="cell-flag">${flag}</span>
+              <span class="cell-name">${r.team}</span>
+            </td>
+            <td class="cell-pts">${r.pts}</td>
+            <td class="cell-gd">${r.gd > 0 ? '+' + r.gd : r.gd}</td>
+            <td class="cell-status"><span class="status-pill status-${r.status}">${statusLabel(r.status)}</span></td>
+          </tr>`;
+        }).join('')}
+      </table>
+    </div>`;
+  }).join('') + `
+    <div class="group-summary">
+      <span>目前已確定晉級 <strong>${totalQ}</strong> / 32 隊</span>
+    </div>`;
+  // 同一份資料再 render 最佳第 3 名候選區
+  renderBestThirds(groups);
+}
+
+function statusLabel(s) {
+  return s === 'qualified' ? '已晉級' : s === 'eliminated' ? '已淘汰' : '還有機會';
+}
+
+// ── 最佳小組第三名候選 ──
+// 12 個第 3 名按 FIFA 規則排序（積分 → 淨勝球 → 總進球數），取前 8 名晉級。
+// 第 3 名晉級後，會在 32 強對上特定小組的第一名（FIFA 預設 8 條晉級路徑）。
+// 每個第 3 名依 FIFA 表可能對上 1~6 個不同組別的冠軍。
+// 從 FIFA 公告的 32 強對戰表 (Wikipedia 2026 World Cup knockout stage) 反推：
+//   Match 74:  E 冠 vs 3rd (A,B,C,D,F)
+//   Match 77:  I 冠 vs 3rd (C,D,F,G,H)
+//   Match 79:  A 冠 vs 3rd (C,E,F,H,I)
+//   Match 80:  L 冠 vs 3rd (E,H,I,J,K)
+//   Match 81:  D 冠 vs 3rd (B,E,F,I,J)
+//   Match 82:  G 冠 vs 3rd (A,E,H,I,J)
+//   Match 85:  B 冠 vs 3rd (E,F,G,I,J)
+//   Match 87:  K 冠 vs 3rd (D,E,I,J,L)
+// 反推成「每個第 3 名組別可能對上哪些組別的冠軍」。
+// 注意：F/C/H/J 組的冠軍在 32 強對 Runner-up（不是 3rd），所以這幾組的
+// 第 3 名若晉級不會對到 F/C/H/J 組冠軍，但可能會對到其他組（如 K 對 L 等）。
+const BEST_3RD_PATHS = {
+  'A': ['E', 'G'],
+  'B': ['D', 'E'],
+  'C': ['A', 'E', 'I'],
+  'D': ['E', 'I', 'K'],
+  'E': ['A', 'B', 'D', 'G', 'K', 'L'],
+  'F': ['A', 'B', 'D', 'E', 'I'],
+  'G': ['B', 'I'],
+  'H': ['A', 'G', 'I', 'L'],
+  'I': ['A', 'B', 'D', 'G', 'K', 'L'],
+  'J': ['B', 'D', 'G', 'K', 'L'],
+  'K': ['L'],
+  'L': ['K'],
+};
+
+function renderBestThirds(groups) {
+  const list = document.getElementById('best-thirds-list');
+  if (!list) return;
+  // 收集 12 組第 3 名
+  const rows = [];
+  Object.keys(groups).sort().forEach(gk => {
+    const table = groups[gk] || [];
+    if (table.length < 3) return;
+    const letter = gk.replace('GROUP_', '');
+    rows.push({
+      letter,
+      ...table[2],
+      maxPts: table[2].pts + (3 - table[2].played) * 3,
+    });
+  });
+  if (rows.length === 0) {
+    list.innerHTML = `<div class="standings-loading">尚無資料</div>`;
+    return;
+  }
+  // FIFA 規則排序：積分 → 淨勝球 → 總進球數
+  const sorted = [...rows].sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf);
+  // 第 8 名切點（如果小於 8 隊時，全部視為晉級區）
+  const cutoff = sorted[7] || { pts: -1, gd: 0, gf: 0 };
+  const advancing = [];
+  const borderline = [];
+  const eliminated = [];
+  sorted.forEach((r, idx) => {
+    r.rank = idx + 1;
+    // 狀態判定
+    let s;
+    if (idx < 8) {
+      // 在前 8：但要看是否「穩晉」
+      // 簡化：剩 1 場以上還能追過切點的算 borderline；前 8 + 對後面夠遠 = qualified
+      const next = sorted[8];
+      if (!next) s = 'qualified';
+      else if (r.maxPts < next.pts) s = 'borderline';
+      else s = 'qualified';
+      advancing.push({ ...r, status: s });
+    } else {
+      // 在 8 之後：最高可能擠進前 8？
+      if (r.maxPts > cutoff.pts) {
+        borderline.push({ ...r, status: 'borderline' });
+      } else {
+        eliminated.push({ ...r, status: 'eliminated' });
+      }
+    }
+  });
+  // 各組可能的晉級對手
+  function pathList(letter) {
+    return BEST_3RD_PATHS[letter] || [];
+  }
+  function rowHtml(r, section) {
+    const code = FLAGS[r.team];
+    const flag = code ? `<span class="fi fi-${code}"></span>` : `<span class="fi-placeholder"></span>`;
+    const opps = pathList(r.letter);
+    const oppHtml = opps.map(g => `<span class="opp-chip">${g}</span>`).join('');
+    return `
+      <div class="third-row third-${r.status}">
+        <span class="third-rank">${r.rank}</span>
+        <span class="third-flag">${flag}</span>
+        <span class="third-team">${r.team}</span>
+        <span class="third-group">Group ${r.letter}</span>
+        <span class="third-pts">${r.pts} <span class="third-pts-unit">分</span></span>
+        <span class="third-gd">${r.gd > 0 ? '+' + r.gd : r.gd}</span>
+        <span class="third-path">
+          <span class="third-path-label">對</span>
+          ${oppHtml}
+        </span>
+      </div>`;
+  }
+
+  const advHtml = advancing.map(r => rowHtml(r, 'advancing')).join('');
+  const elimHtml = [...borderline, ...eliminated].map(r => rowHtml(r, 'below')).join('');
+
+  list.innerHTML = `
+    <div class="third-section">
+      <div class="third-section-head">
+        <span class="third-section-tag tag-q">晉級區</span>
+        <span class="third-section-meta">目前可擠進前 8 的 ${advancing.length} 隊</span>
+      </div>
+      <div class="third-rows">${advHtml}</div>
+    </div>
+    <div class="third-divider"></div>
+    <div class="third-section">
+      <div class="third-section-head">
+        <span class="third-section-tag tag-e">淘汰區</span>
+        <span class="third-section-meta">目前擠不進的 ${borderline.length + eliminated.length} 隊</span>
+      </div>
+      <div class="third-rows">${elimHtml}</div>
+    </div>
+    <div class="third-footnote">
+      路徑顯示該組第 3 名晉級後，32 強可能對上哪些組別的冠軍（FIFA 預設 495 種組合之一）
+    </div>`;
+}
+
+loadStandings();
+standingsTimer = setInterval(loadStandings, STANDINGS_REFRESH_MS);
 </script>
 </body>
 </html>

@@ -1,0 +1,9 @@
+.git/
+.gitignore
+.wrangler/
+.scratch/
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+og-template.html

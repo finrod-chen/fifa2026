@@ -1,0 +1,9 @@
+.cf-token
+dist/
+node_modules/
+.wrangler/
+.env
+.scratch/
+
+# 設計稿 (og-image.png 的 HTML 模板，未部署也未 commit)
+og-template.html
