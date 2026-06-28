@@ -1701,7 +1701,9 @@ function qualifyStatus(group, best3InZone) {
     if (remGames === 0) {
       // 小組賽已踢完 — 不再有「還有機會」狀態，只有已晉級 / 已淘汰
       // 第 3 名晉級條件：FIFA 取前 8 名最佳第 3 → r3InZone
-      if (r.pos <= 2 || r3InZone) s = 'qualified';
+      // 注意: 只判斷第 3 名本人 (r.pos === 3)，第 4 名無論 r3InZone 都淘汰
+      const r3InZoneHere = (r.pos === 3) && r3InZone;
+      if (r.pos <= 2 || r3InZoneHere) s = 'qualified';
       else s = 'eliminated';
     } else if (r.pos <= 2) {
       // 第 1/2 名未踢完: 穩晉 = pts > r3 最高可能分
