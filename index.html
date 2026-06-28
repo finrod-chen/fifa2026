@@ -1345,22 +1345,22 @@ const MATCHES = [
   {date:'2026-06-28',time:'07:30',home:'剛果（金）',away:'烏茲別克',phase:'group'},
   {date:'2026-06-28',time:'10:00',home:'阿爾及利亞',away:'奧地利',phase:'group'},
   {date:'2026-06-28',time:'10:00',home:'約旦',away:'阿根廷',phase:'group'},
-  {date:'2026-06-29',time:'00:00',home:'南非',away:'加拿大',phase:'r32'},
-  {date:'2026-06-29',time:'16:30',home:'德國',away:'巴拉圭',phase:'r32'},
-  {date:'2026-06-30',time:'00:00',home:'巴西',away:'日本',phase:'r32'},
-  {date:'2026-06-30',time:'07:00',home:'荷蘭',away:'摩洛哥',phase:'r32'},
-  {date:'2026-07-01',time:'00:00',home:'象牙海岸',away:'挪威',phase:'r32'},
-  {date:'2026-07-01',time:'05:00',home:'法國',away:'瑞典',phase:'r32'},
-  {date:'2026-07-01',time:'07:00',home:'墨西哥',away:'厄瓜多',phase:'r32'},
-  {date:'2026-07-02',time:'00:00',home:'英格蘭',away:'剛果（金）',phase:'r32'},
-  {date:'2026-07-02',time:'01:00',home:'比利時',away:'塞內加爾',phase:'r32'},
-  {date:'2026-07-02',time:'05:00',home:'美國',away:'波赫',phase:'r32'},
-  {date:'2026-07-03',time:'00:00',home:'西班牙',away:'奧地利',phase:'r32'},
-  {date:'2026-07-03',time:'07:00',home:'葡萄牙',away:'克羅埃西亞',phase:'r32'},
-  {date:'2026-07-03',time:'08:00',home:'瑞士',away:'阿爾及利亞',phase:'r32'},
-  {date:'2026-07-04',time:'01:00',home:'澳大利亞',away:'埃及',phase:'r32'},
-  {date:'2026-07-04',time:'06:00',home:'阿根廷',away:'維德角',phase:'r32'},
-  {date:'2026-07-04',time:'08:30',home:'哥倫比亞',away:'迦納',phase:'r32'},
+  {date:'2026-06-29',time:'00:00',home:'南非',away:'加拿大',phase:'r32',id:537417},
+  {date:'2026-06-29',time:'16:30',home:'德國',away:'巴拉圭',phase:'r32',id:537415},
+  {date:'2026-06-30',time:'00:00',home:'巴西',away:'日本',phase:'r32',id:537423},
+  {date:'2026-06-30',time:'07:00',home:'荷蘭',away:'摩洛哥',phase:'r32',id:537418},
+  {date:'2026-07-01',time:'00:00',home:'象牙海岸',away:'挪威',phase:'r32',id:537424},
+  {date:'2026-07-01',time:'05:00',home:'法國',away:'瑞典',phase:'r32',id:537416},
+  {date:'2026-07-01',time:'07:00',home:'墨西哥',away:'厄瓜多',phase:'r32',id:537425},
+  {date:'2026-07-02',time:'00:00',home:'英格蘭',away:'剛果（金）',phase:'r32',id:537426},
+  {date:'2026-07-02',time:'01:00',home:'比利時',away:'塞內加爾',phase:'r32',id:537422},
+  {date:'2026-07-02',time:'05:00',home:'美國',away:'波赫',phase:'r32',id:537421},
+  {date:'2026-07-03',time:'00:00',home:'西班牙',away:'奧地利',phase:'r32',id:537420},
+  {date:'2026-07-03',time:'07:00',home:'葡萄牙',away:'克羅埃西亞',phase:'r32',id:537419},
+  {date:'2026-07-03',time:'08:00',home:'瑞士',away:'阿爾及利亞',phase:'r32',id:537429},
+  {date:'2026-07-04',time:'01:00',home:'澳大利亞',away:'埃及',phase:'r32',id:537428},
+  {date:'2026-07-04',time:'06:00',home:'阿根廷',away:'維德角',phase:'r32',id:537427},
+  {date:'2026-07-04',time:'08:30',home:'哥倫比亞',away:'迦納',phase:'r32',id:537430},
   {date:'2026-07-05',time:'01:00',home:'待定',away:'待定',phase:'r16'},
   {date:'2026-07-05',time:'05:00',home:'待定',away:'待定',phase:'r16'},
   {date:'2026-07-06',time:'04:00',home:'待定',away:'待定',phase:'r16'},
@@ -1497,42 +1497,49 @@ async function refreshScores() {
     const res = await fetch('/api/scores', { cache: 'no-store' });
     if (!res.ok) return;
     const data = await res.json();
-    if (!data.matches) return;
+    if (!data || !data.matches) return;
 
-    // 同一天同一個時間可能有兩場（如 06/26 04:00 庫/象 + 厄/德），
-        // 用 (date, time) -> [m, m, ...] 才能正確 merge；之前 byKey 寫成單值，
-        // 第二個 entry 會被第一個 API response 反覆覆寫，導致渲染時 6 場變 3 場重複。
-        const byKey = {};
-        MATCHES.forEach(m => {
-          const k = m.date + ' ' + m.time;
-          if (!byKey[k]) byKey[k] = [];
-          byKey[k].push(m);
-        });
+    // 兩層 index:
+    //   byId — 16 場 r32 (有預填 id)、未來 r16+ 從 API 補到 id 後也可走 id 路徑
+    //   byKey — 退回 (date, time) → [m] 給小組賽 (沒預填 id，且 API 時間與 MATCHES 時間對齊)
+    // r32 必須靠 id 對: football-data.org 對 r32 給的時間跟我寫的 MATCHES 時間偏移不一致
+    //   (差 1~3 小時，是因為淘汰賽場地所在時區與開球公告時區不同)。
+    // 小組賽 MATCHES 跟 API 時間一致 → 仍可用 byKey fallback。
+    const byId = {};
+    const byKey = {};
+    MATCHES.forEach(m => {
+      if (m.id != null) byId[m.id] = m;
+      const k = m.date + ' ' + m.time;
+      if (!byKey[k]) byKey[k] = [];
+      byKey[k].push(m);
+    });
 
-        let changed = false;
-        data.matches.forEach(am => {
-          const candidates = byKey[am.date + ' ' + am.time];
-          if (!candidates || candidates.length === 0) return;
-          // 取第一個 home/away 還未對上的 entry；若已對上（API 二次確認）就跳過，
-          // 避免第二次 refresh 時把已正確的資料再覆寫成另一場同名同時間的對戰。
-          let m = null;
-          for (const c of candidates) {
-            if ((!am.home || c.home === am.home) && (!am.away || c.away === am.away)) {
-              m = c;
-              break;
-            }
+    let changed = false;
+    data.matches.forEach(am => {
+      // 1. 有 id 優先 (r32 預填 + 未來 API 補上的 id 都吃這條)
+      let m = am.id != null ? byId[am.id] : null;
+      // 2. fallback: (date, time) — 小組賽用，同時段多場 (06/26 04:00 等) 取 home/away 對得上的
+      if (!m) {
+        const candidates = byKey[am.date + ' ' + am.time] || [];
+        for (const c of candidates) {
+          if ((!am.home || c.home === am.home) && (!am.away || c.away === am.away)) {
+            m = c; break;
           }
-          if (!m) m = candidates[0]; // 找不到對上的就取第一個 (fallback)
-          if (am.id) m.id = am.id;
-          if (am.home && m.home !== am.home) { m.home = am.home; changed = true; }
-          if (am.away && m.away !== am.away) { m.away = am.away; changed = true; }
-          if (am.hs !== undefined && (m.hs !== am.hs || m.as !== am.as || !!m.live !== !!am.live)) {
-            m.hs = am.hs; m.as = am.as; changed = true;
-          }
-          if (!!m.aet !== !!am.aet) { m.aet = am.aet; changed = true; }
-          if (JSON.stringify(m.pk) !== JSON.stringify(am.pk)) { m.pk = am.pk; changed = true; }
-          if (!!m.live !== !!am.live) { m.live = am.live; changed = true; }
-        });
+        }
+        if (!m && candidates.length) m = candidates[0];
+      }
+      if (!m) return;
+      // 之後與原本行為一致
+      if (am.id) m.id = am.id;
+      if (am.home && m.home !== am.home) { m.home = am.home; changed = true; }
+      if (am.away && m.away !== am.away) { m.away = am.away; changed = true; }
+      if (am.hs !== undefined && (m.hs !== am.hs || m.as !== am.as || !!m.live !== !!am.live)) {
+        m.hs = am.hs; m.as = am.as; changed = true;
+      }
+      if (!!m.aet !== !!am.aet) { m.aet = am.aet; changed = true; }
+      if (JSON.stringify(m.pk) !== JSON.stringify(am.pk)) { m.pk = am.pk; changed = true; }
+      if (!!m.live !== !!am.live) { m.live = am.live; changed = true; }
+    });
     if (changed) renderSchedule();
     maybeOpenFromHash();
   } catch (e) { /* 離線或 API 暫時失效：維持現有畫面 */ }
