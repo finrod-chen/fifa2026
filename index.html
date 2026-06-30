@@ -283,17 +283,17 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 16px 14px 18px;
+  padding: 0;
+  overflow: hidden;
 }
 
-.standings-header {
+.standings-header-inner {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 14px;
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px dashed var(--border);
+  flex: 1;
+  min-width: 0;
 }
 
 .standings-title {
@@ -307,6 +307,52 @@ body {
 }
 
 .standings-title-icon { font-size: 18px; }
+
+/* ── 摺疊元件 (collapsible) ── */
+.collapsible-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dashed var(--border);
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+.collapsible-header:hover { background: var(--surface2); }
+.collapsible-header:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.collapsible-chevron {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  transition: transform 0.22s cubic-bezier(.2,.7,.3,1);
+}
+.collapsible.is-collapsed .collapsible-chevron { transform: rotate(-90deg); }
+
+.collapsible-body {
+  padding: 16px 14px 18px;
+  animation: collapsible-fade 0.22s ease;
+}
+.collapsible.is-collapsed .collapsible-body { display: none; }
+
+@keyframes collapsible-fade {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .collapsible-header { padding: 12px 14px; gap: 8px; }
+  .collapsible-body { padding: 14px 10px 16px; }
+}
 
 .standings-legend {
   display: flex;
@@ -335,9 +381,8 @@ body {
   font-size: 11px;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
-  width: 100%;
   text-align: right;
-  margin-top: -2px;
+  margin: 0 0 10px;
 }
 
 .standings-grid {
@@ -513,13 +558,17 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 16px 14px 18px;
+  padding: 0;
+  overflow: hidden;
 }
 
-.best-thirds-header {
-  margin-bottom: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px dashed var(--border);
+.best-thirds-header-inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  flex: 1;
+  min-width: 0;
 }
 
 .best-thirds-title {
@@ -530,7 +579,6 @@ body {
   font-size: 17px;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 6px;
 }
 
 .best-thirds-icon { font-size: 18px; }
@@ -1198,38 +1246,48 @@ body {
     <button class="phase-tab" onclick="filterPhase('final', this)">決賽</button>
   </div>
 
-  <section class="standings-board" id="standings-board" aria-label="分組晉級狀態">
-    <div class="standings-header">
-      <div class="standings-title">
-        <span class="standings-title-icon">📊</span>
-        <span>分組晉級狀態</span>
+  <section class="standings-board collapsible" id="standings-board" aria-label="分組晉級狀態">
+    <button class="collapsible-header" type="button" aria-expanded="false" aria-controls="standings-body">
+      <div class="standings-header-inner">
+        <div class="standings-title">
+          <span class="standings-title-icon">📊</span>
+          <span>分組晉級狀態</span>
+        </div>
+        <div class="standings-legend">
+          <span class="legend-dot legend-q"></span>已晉級
+          <span class="legend-dot legend-c"></span>還有機會
+          <span class="legend-dot legend-e"></span>已淘汰
+        </div>
       </div>
-      <div class="standings-legend">
-        <span class="legend-dot legend-q"></span>已晉級
-        <span class="legend-dot legend-c"></span>還有機會
-        <span class="legend-dot legend-e"></span>已淘汰
-      </div>
+      <span class="collapsible-chevron" aria-hidden="true">▾</span>
+    </button>
+    <div class="collapsible-body" id="standings-body" role="region">
       <div class="standings-updated" id="standings-updated"></div>
-    </div>
-    <div class="standings-grid" id="standings-grid">
-      <div class="standings-loading">載入中…</div>
+      <div class="standings-grid" id="standings-grid">
+        <div class="standings-loading">載入中…</div>
+      </div>
     </div>
   </section>
 
-  <section class="best-thirds" id="best-thirds" aria-label="最佳小組第三名候選">
-    <div class="best-thirds-header">
-      <div class="best-thirds-title">
-        <span class="best-thirds-icon">🎯</span>
-        <span>最佳小組第三名候選</span>
+  <section class="best-thirds collapsible" id="best-thirds" aria-label="最佳小組第三名候選">
+    <button class="collapsible-header" type="button" aria-expanded="false" aria-controls="best-thirds-body">
+      <div class="best-thirds-header-inner">
+        <div class="best-thirds-title">
+          <span class="best-thirds-icon">🎯</span>
+          <span>最佳小組第三名候選</span>
+        </div>
+        <div class="best-thirds-rules">
+          排名依序：<strong>積分</strong> → <strong>淨勝球</strong> → <strong>總進球數</strong>
+          <span class="best-thirds-sep">·</span>
+          取前 8 名晉級
+        </div>
       </div>
-      <div class="best-thirds-rules">
-        排名依序：<strong>積分</strong> → <strong>淨勝球</strong> → <strong>總進球數</strong>
-        <span class="best-thirds-sep">·</span>
-        取前 8 名晉級
+      <span class="collapsible-chevron" aria-hidden="true">▾</span>
+    </button>
+    <div class="collapsible-body" id="best-thirds-body" role="region">
+      <div class="best-thirds-list" id="best-thirds-list">
+        <div class="standings-loading">載入中…</div>
       </div>
-    </div>
-    <div class="best-thirds-list" id="best-thirds-list">
-      <div class="standings-loading">載入中…</div>
     </div>
   </section>
 
@@ -1406,6 +1464,49 @@ function filterPhase(phase, btn) {
   btn.classList.add('active');
   renderSchedule();
 }
+
+// ── 摺疊小組賽 / 晉級名單（預設折疊，狀態存 localStorage） ──
+const COLLAPSE_KEY = 'fifa2026.collapse.v1';
+const COLLAPSE_DEFAULT = { standings: true, bestThirds: true };
+
+function loadCollapseState() {
+  try {
+    const raw = localStorage.getItem(COLLAPSE_KEY);
+    if (raw) return Object.assign({}, COLLAPSE_DEFAULT, JSON.parse(raw));
+  } catch (_) { /* ignore */ }
+  return { ...COLLAPSE_DEFAULT };
+}
+
+function saveCollapseState(state) {
+  try { localStorage.setItem(COLLAPSE_KEY, JSON.stringify(state)); }
+  catch (_) { /* ignore */ }
+}
+
+function applyCollapsed(sectionId, bodyId, collapsed) {
+  const section = document.getElementById(sectionId);
+  const btn = section?.querySelector('.collapsible-header');
+  if (!section || !btn) return;
+  section.classList.toggle('is-collapsed', collapsed);
+  btn.setAttribute('aria-expanded', String(!collapsed));
+}
+
+function initCollapsibles() {
+  const state = loadCollapseState();
+  applyCollapsed('standings-board', 'standings-body', state.standings);
+  applyCollapsed('best-thirds', 'best-thirds-body', state.bestThirds);
+  document.querySelectorAll('.collapsible-header').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const section = btn.closest('.collapsible');
+      const key = section.id === 'standings-board' ? 'standings' : 'bestThirds';
+      const s = loadCollapseState();
+      s[key] = !section.classList.contains('is-collapsed');
+      saveCollapseState(s);
+      section.classList.toggle('is-collapsed');
+      btn.setAttribute('aria-expanded', String(!s[key]));
+    });
+  });
+}
+document.addEventListener('DOMContentLoaded', initCollapsibles);
 
 function renderSchedule() {
   const body = document.getElementById('schedule-body');
