@@ -1658,7 +1658,7 @@ function renderSchedule() {
   // 組合 group stage wrapper（如果有 group sections 要折疊）
   if (groupSections.length > 0) {
     const groupMatchCount = groupSections.reduce((n, sec) => {
-      const m = sec.match(/<div class="match-count-badge">(\d+)場/);
+      const m = sec.match(/<span class="match-count-badge">(\d+)場/);
       return n + (m ? parseInt(m[1], 10) : 0);
     }, 0);
     html += `<section class="group-stage collapsible" id="group-stage" aria-label="小組賽已完成">
