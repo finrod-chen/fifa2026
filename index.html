@@ -354,6 +354,35 @@ body {
   .collapsible-body { padding: 14px 10px 16px; }
 }
 
+/* ── 小組賽（已完成） stage 區塊（賽程表內，與既有摺疊同樣風格） ── */
+.group-stage {
+  margin-bottom: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  overflow: hidden;
+}
+.group-stage-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  flex: 1;
+  min-width: 0;
+}
+.group-stage-icon { font-size: 18px; }
+.group-stage-meta {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-left: 8px;
+}
+
 .standings-legend {
   display: flex;
   align-items: center;
@@ -1465,9 +1494,19 @@ function filterPhase(phase, btn) {
   renderSchedule();
 }
 
-// ── 摺疊小組賽 / 晉級名單（預設折疊，狀態存 localStorage） ──
+// ── 摺疊區塊（預設折疊，狀態存 localStorage） ──
+//   - standings:  分組晉級狀態（頁面上方，always exists）
+//   - bestThirds: 最佳小組第三名候選（頁面上方，always exists）
+//   - groupStage: 06/12–06/28 已完成的 48 場小組賽（只有 currentPhase==='all' 時才會渲染）
 const COLLAPSE_KEY = 'fifa2026.collapse.v1';
-const COLLAPSE_DEFAULT = { standings: true, bestThirds: true };
+const COLLAPSE_DEFAULT = { standings: true, bestThirds: true, groupStage: true };
+
+// sectionId -> localStorage key 的對應
+const SECTION_KEYS = {
+  'standings-board': 'standings',
+  'best-thirds': 'bestThirds',
+  'group-stage': 'groupStage',
+};
 
 function loadCollapseState() {
   try {
@@ -1482,31 +1521,51 @@ function saveCollapseState(state) {
   catch (_) { /* ignore */ }
 }
 
-function applyCollapsed(sectionId, bodyId, collapsed) {
-  const section = document.getElementById(sectionId);
-  const btn = section?.querySelector('.collapsible-header');
-  if (!section || !btn) return;
+function applyCollapsed(section, collapsed) {
+  if (!section) return;
+  const btn = section.querySelector('.collapsible-header');
+  if (!btn) return;
   section.classList.toggle('is-collapsed', collapsed);
   btn.setAttribute('aria-expanded', String(!collapsed));
 }
 
-function initCollapsibles() {
-  const state = loadCollapseState();
-  applyCollapsed('standings-board', 'standings-body', state.standings);
-  applyCollapsed('best-thirds', 'best-thirds-body', state.bestThirds);
-  document.querySelectorAll('.collapsible-header').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const section = btn.closest('.collapsible');
-      const key = section.id === 'standings-board' ? 'standings' : 'bestThirds';
-      const s = loadCollapseState();
-      s[key] = !section.classList.contains('is-collapsed');
-      saveCollapseState(s);
-      section.classList.toggle('is-collapsed');
-      btn.setAttribute('aria-expanded', String(!s[key]));
-    });
+function attachCollapsibleClick(btn) {
+  btn.addEventListener('click', () => {
+    const section = btn.closest('.collapsible');
+    if (!section) return;
+    const id = section.id;
+    const key = SECTION_KEYS[id];
+    if (!key) return;
+    const s = loadCollapseState();
+    s[key] = !section.classList.contains('is-collapsed');
+    saveCollapseState(s);
+    section.classList.toggle('is-collapsed');
+    btn.setAttribute('aria-expanded', String(!s[key]));
   });
 }
-document.addEventListener('DOMContentLoaded', initCollapsibles);
+
+// 套用目前已存在的所有 collapsible 區塊（包含 renderSchedule 之後才出現的 group-stage）
+function syncAllCollapsibles() {
+  const state = loadCollapseState();
+  Object.entries(SECTION_KEYS).forEach(([id, key]) => {
+    applyCollapsed(document.getElementById(id), state[key]);
+  });
+  document.querySelectorAll('.collapsible-header').forEach(btn => {
+    // 直接覆蓋，避免重複綁定造成同一個 button 多重觸發
+    if (btn.__collapseBound) return;
+    btn.__collapseBound = true;
+    attachCollapsibleClick(btn);
+  });
+}
+
+function applyGroupStageCollapse() {
+  syncAllCollapsibles();
+}
+
+// 初次綁定：DOMContentLoaded 之後 init 處理初始兩塊；
+// renderSchedule() 會在每次 phase 切換後呼叫 applyGroupStageCollapse() 處理第三塊。
+document.addEventListener('DOMContentLoaded', syncAllCollapsibles);
+
 
 function renderSchedule() {
   const body = document.getElementById('schedule-body');
@@ -1514,6 +1573,14 @@ function renderSchedule() {
   const byDate = {};
   filtered.forEach(m => { if (!byDate[m.date]) byDate[m.date] = []; byDate[m.date].push(m); });
   const allDates = [...new Set(MATCHES.map(m => m.date))].sort();
+
+  // 預設折疊「小組賽已完成」區塊：當且僅當 currentPhase === 'all' 才把
+  // 06-12 ~ 06-28 的 date-section 包進 collapsible wrapper，其他 phase
+  // （包括「小組賽」tab）直接展開，避免使用者點「小組賽」後還要再開一次。
+  const GROUP_END_DATE = '2026-06-28';
+  const wrapGroupStage = currentPhase === 'all';
+  const groupSections = [];
+  const knockoutSections = [];
   let html = '';
 
   allDates.forEach(date => {
@@ -1525,11 +1592,11 @@ function renderSchedule() {
     const mon = MONTHS[d.getMonth() + 1];
     const banner = STAGE_BANNERS[date];
 
-    html += `<div class="date-section">`;
+    let section = `<div class="date-section">`;
     if (banner && currentPhase === 'all') {
-      html += `<div class="stage-banner"><span class="stage-banner-icon">🏆</span>${banner.replace('🏆 ','')}</div>`;
+      section += `<div class="stage-banner"><span class="stage-banner-icon">🏆</span>${banner.replace('🏆 ','')}</div>`;
     }
-    html += `<div class="date-header">
+    section += `<div class="date-header">
       <div class="date-day-num">${day}</div>
       <div class="date-info">
         <span class="date-weekday">週${wd}</span>
@@ -1562,7 +1629,7 @@ function renderSchedule() {
         : (m.aet ? `<div class="pk-note">延長賽 AET</div>`
         : (m.live ? `<div class="pk-note live-note"><span class="live-dot"></span>比賽進行中</div>` : ''));
 
-      html += `<div class="match-card${isTbd ? ' tbd-card' : ' clickable'}"${isTbd ? '' : ` onclick="openMatch('${m.date} ${m.time}')"`}>
+      section += `<div class="match-card${isTbd ? ' tbd-card' : ' clickable'}"${isTbd ? '' : ` onclick="openMatch('${m.date} ${m.time}')"`}>
         <div class="match-time"><span class="match-time-icon">🕐</span>${m.time}</div>
         <div class="match-teams">
           <div class="team-block${homeWin ? ' winner' : ''}">
@@ -1579,13 +1646,42 @@ function renderSchedule() {
       </div>`;
     });
 
-    html += `</div></div>`;
+    section += `</div></div>`;
+
+    if (wrapGroupStage && date <= GROUP_END_DATE) {
+      groupSections.push(section);
+    } else {
+      knockoutSections.push(section);
+    }
   });
 
-  if (!html) {
-    html = '<p class="no-match">此階段尚無確定對戰資訊</p>';
+  // 組合 group stage wrapper（如果有 group sections 要折疊）
+  if (groupSections.length > 0) {
+    const groupMatchCount = groupSections.reduce((n, sec) => {
+      const m = sec.match(/<div class="match-count-badge">(\d+)場/);
+      return n + (m ? parseInt(m[1], 10) : 0);
+    }, 0);
+    html += `<section class="group-stage collapsible" id="group-stage" aria-label="小組賽已完成">
+      <button class="collapsible-header" type="button" aria-expanded="false" aria-controls="group-stage-body">
+        <span class="group-stage-title">
+          <span class="group-stage-icon">⚽</span>
+          <span>小組賽（已完成）</span>
+          <span class="group-stage-meta">06/12 – 06/28 · ${groupMatchCount} 場</span>
+        </span>
+        <span class="collapsible-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="collapsible-body" id="group-stage-body" role="region">
+        ${groupSections.join('')}
+      </div>
+    </section>`;
+  } else if (groupSections.length + knockoutSections.length === 0) {
+    html += '<p class="no-match">此階段尚無確定對戰資訊</p>';
   }
+
+  knockoutSections.forEach(sec => { html += sec; });
+
   body.innerHTML = html;
+  applyGroupStageCollapse();
 }
 
 renderSchedule();
