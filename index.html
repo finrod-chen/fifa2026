@@ -355,7 +355,8 @@ body {
 }
 
 /* ── 小組賽（已完成） stage 區塊（賽程表內，與既有摺疊同樣風格） ── */
-.group-stage {
+.group-stage,
+.r32-stage {
   margin-bottom: 28px;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -363,7 +364,8 @@ body {
   padding: 0;
   overflow: hidden;
 }
-.group-stage-title {
+.group-stage-title,
+.r32-stage-title {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -374,13 +376,22 @@ body {
   flex: 1;
   min-width: 0;
 }
-.group-stage-icon { font-size: 18px; }
-.group-stage-meta {
+.group-stage-icon,
+.r32-stage-icon { font-size: 18px; }
+.group-stage-meta,
+.r32-stage-meta {
   font-family: 'Noto Sans TC', sans-serif;
   font-size: 12px;
   font-weight: 500;
   color: var(--text-secondary);
   margin-left: 8px;
+}
+.r32-stage {
+  /* 視覺上跟小組賽區隔：用金色細邊強調「淘汰賽已完成」*/
+  border-color: var(--gold-border);
+  background:
+    linear-gradient(180deg, rgba(212,160,23,0.04), transparent 60%),
+    var(--surface);
 }
 
 .standings-legend {
@@ -1498,14 +1509,16 @@ function filterPhase(phase, btn) {
 //   - standings:  分組晉級狀態（頁面上方，always exists）
 //   - bestThirds: 最佳小組第三名候選（頁面上方，always exists）
 //   - groupStage: 06/12–06/28 已完成的 48 場小組賽（只有 currentPhase==='all' 時才會渲染）
+//   - r32:        06/29–07/04 已完成 16 場 32 強淘汰賽（同上）
 const COLLAPSE_KEY = 'fifa2026.collapse.v1';
-const COLLAPSE_DEFAULT = { standings: true, bestThirds: true, groupStage: true };
+const COLLAPSE_DEFAULT = { standings: true, bestThirds: true, groupStage: true, r32: true };
 
 // sectionId -> localStorage key 的對應
 const SECTION_KEYS = {
   'standings-board': 'standings',
   'best-thirds': 'bestThirds',
   'group-stage': 'groupStage',
+  'round-of-32': 'r32',
 };
 
 function loadCollapseState() {
@@ -1577,9 +1590,14 @@ function renderSchedule() {
   // 預設折疊「小組賽已完成」區塊：當且僅當 currentPhase === 'all' 才把
   // 06-12 ~ 06-28 的 date-section 包進 collapsible wrapper，其他 phase
   // （包括「小組賽」tab）直接展開，避免使用者點「小組賽」後還要再開一次。
+  // 32 強 (06-29 ~ 07-04) 比照辦理。
   const GROUP_END_DATE = '2026-06-28';
+  const R32_START_DATE = '2026-06-29';
+  const R32_END_DATE   = '2026-07-04';
   const wrapGroupStage = currentPhase === 'all';
+  const wrapR32        = currentPhase === 'all';
   const groupSections = [];
+  const r32Sections = [];
   const knockoutSections = [];
   let html = '';
 
@@ -1650,6 +1668,8 @@ function renderSchedule() {
 
     if (wrapGroupStage && date <= GROUP_END_DATE) {
       groupSections.push(section);
+    } else if (wrapR32 && date >= R32_START_DATE && date <= R32_END_DATE) {
+      r32Sections.push(section);
     } else {
       knockoutSections.push(section);
     }
@@ -1674,7 +1694,30 @@ function renderSchedule() {
         ${groupSections.join('')}
       </div>
     </section>`;
-  } else if (groupSections.length + knockoutSections.length === 0) {
+  }
+
+  // 組合 32 強 wrapper（淘汰賽已完成 16 場；同樣只 wrap 在 all tab）
+  if (r32Sections.length > 0) {
+    const r32MatchCount = r32Sections.reduce((n, sec) => {
+      const m = sec.match(/<span class="match-count-badge">(\d+)場/);
+      return n + (m ? parseInt(m[1], 10) : 0);
+    }, 0);
+    html += `<section class="r32-stage collapsible" id="round-of-32" aria-label="三十二強已完成">
+      <button class="collapsible-header" type="button" aria-expanded="false" aria-controls="round-of-32-body">
+        <span class="r32-stage-title">
+          <span class="r32-stage-icon">🏆</span>
+          <span>三十二強（已完成）</span>
+          <span class="r32-stage-meta">06/29 – 07/04 · ${r32MatchCount} 場</span>
+        </span>
+        <span class="collapsible-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="collapsible-body" id="round-of-32-body" role="region">
+        ${r32Sections.join('')}
+      </div>
+    </section>`;
+  }
+
+  if (groupSections.length === 0 && r32Sections.length === 0 && knockoutSections.length === 0) {
     html += '<p class="no-match">此階段尚無確定對戰資訊</p>';
   }
 
