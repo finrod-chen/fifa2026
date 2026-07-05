@@ -435,7 +435,7 @@ body {
   <span class="legend-item"><span class="legend-dot done"></span>已完成 · 勝者粗體 + 金點</span>
   <span class="legend-item"><span class="legend-dot live"></span>比賽進行中</span>
   <span class="legend-item"><span class="legend-dot tbd"></span>尚未進行</span>
-  <span class="legend-item" style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-muted);">PST 04:00 — UPDATE 自動每分鐘更新</span>
+  <span class="legend-item" style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-muted);">資料更新於 2026-07-05 · 重新整理瀏覽器取得最新</span>
 </section>
 
 <section class="bracket-wrap">
@@ -468,12 +468,20 @@ const FLAGS = {
 const MONTHS = ['','1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
 
 // MATCHES — 透過 fetch('/matches.json') 取, 與 index.html 的 MATCHES 同源
-// (改 MATCHES 後重跑 npm run deploy, 一份 dist/matches.json 就同步兩站)
 let MATCHES = [];
 async function loadMatches() {
   try {
     const r = await fetch('/matches.json', { cache: 'no-store' });
     if (r.ok) MATCHES = await r.json();
+  } catch (_) { /* fallback empty */ }
+}
+
+// STANDINGS — 透過 fetch('/standings.json') 取, 12 組排名 (build-matches.py 寫死)
+let STANDINGS = { groups: [], qualifiedThirds: [] };
+async function loadStandings() {
+  try {
+    const r = await fetch('/standings.json', { cache: 'no-store' });
+    if (r.ok) STANDINGS = await r.json();
   } catch (_) { /* fallback empty */ }
 }
 
@@ -520,25 +528,11 @@ const SF_PAIRS = [['qf-1','qf-2'], ['qf-3','qf-4']];
 const FINAL_PAIR = ['sf-1','sf-2'];
 
 // ─────────────────────────────────────────────────────────────
-//  從 /api/standings 取小組排名 → 推導晉級隊伍
-//  從 /api/scores 取淘汰賽已完成場的比分
+//  資料來源: fetch('/matches.json') 一次性載入 (build-matches.py 從 API 抓後寫死)
+//  純靜態渲染，不打 API live fetch (使用者決定)
 // ─────────────────────────────────────────────────────────────
-async function fetchStandings() {
-  try {
-    const res = await fetch('/api/standings', { cache: 'no-store' });
-    if (!res.ok) return null;
-    return await res.json();
-  } catch (_) { return null; }
-}
-
-async function fetchScores() {
-  try {
-    const res = await fetch('/api/scores', { cache: 'no-store' });
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data.matches || [];
-  } catch (_) { return null; }
-}
+async function fetchScores() { return null; }
+async function fetchStandings() { return null; }
 
 // 將 fetch 來的 apiMatches 對到 MATCHES（透過 id 或 date+time+teams）
 function mergeScores(MATCHES, apiMatches) {
@@ -732,41 +726,49 @@ function winnerOf(m) {
 
 async function render() {
   if (MATCHES.length === 0) await loadMatches();
-  const standings = await fetchStandings();
-  const apiMatches = await fetchScores();
-  if (apiMatches && apiMatches.length) mergeScores(MATCHES, apiMatches);
+  if (STANDINGS.groups.length === 0) await loadStandings();
 
-  const adv = deriveAdvancers(standings);
+  // 從 STANDINGS 推導 advancers
+  const adv = (function() {
+    const winners = {}, seconds = {}, thirds = {};
+    for (const g of STANDINGS.groups) {
+      const t = g.teams;
+      if (t[0]) winners[g.group] = t[0].team;
+      if (t[1]) seconds[g.group] = t[1].team;
+      if (t[2]) thirds[g.group] = t[2].team;
+    }
+    return {
+      winners, seconds, thirds,
+      qualifiedThirds: STANDINGS.qualifiedThirds || [],
+    };
+  })();
 
-  // 強制 fallback：若 api 不在，改用 MATCHES 自己計算
-  if (!adv) {
-    const fbAdv = { winners:{}, seconds:{}, thirds:{}, qualifiedThirds:[] };
-    MATCHES.filter(m => m.phase === 'group').forEach(m => {
-      // 暫無 group 結構 — fallback 留空
-    });
-  }
-
-  // ── 組 feed: 12 組前幾名 (來自 adv) 或備援從 MATCHES 取
-  const feedHTML = (adv
-    ? GROUP_LABELS.map(g => {
-        const w = adv.winners[g];
-        const s = adv.seconds[g];
-        const t = adv.thirds[g];
-        const qualified = (adv.qualifiedThirds||[]).includes(g);
-        return `<div class="feed-group">
-          <span class="group-tag">${g}</span>
-          <span class="feed-team"><span class="rank">1.</span>${w ? `<span class="fi fi-${FLAGS[w]||''}"></span>${w}` : '—'}</span>
-        </div>
-        <div class="feed-group">
-          <span class="group-tag" style="background:var(--surface2);color:var(--text-secondary);">${g}</span>
-          <span class="feed-team"><span class="rank">2.</span>${s ? `<span class="fi fi-${FLAGS[s]||''}"></span>${s}` : '—'}</span>
-        </div>
-        ${t ? `<div class="feed-group">
-          <span class="group-tag" style="background:${qualified?'var(--gold)':'var(--surface2)'};color:${qualified?'#fff':'var(--text-secondary)'};">${g}</span>
-          <span class="feed-team"><span class="rank">3.</span>${qualified?'<span class="fi fi-'+(FLAGS[t]||'')+'"></span>'+t:'<span style="color:var(--text-muted)">'+t+' (未晉級)</span>'}</span>
-        </div>` : ''}`;
+  // ── 組 feed: 12 組前 3 名 (來自 STANDINGS)
+  const feedHTML = STANDINGS.groups.length
+    ? STANDINGS.groups.map(g => {
+        const t = g.teams;
+        const w = t[0]?.team, s = t[1]?.team, third = t[2]?.team;
+        const qualified = !!g.qualified3rd;
+        const rankColor = (q) => q ? 'background:var(--gold);color:#fff;' : 'background:var(--surface2);color:var(--text-secondary);';
+        const rankCell = (rank, team, q) =>
+          `<div class="feed-group">
+            <span class="group-tag" style="${rankColor(q)}">${rank}</span>
+            <span class="feed-team"><span class="rank">${rank}</span>${team ? `<span class="fi fi-${FLAGS[team]||''}"></span>${team}` : '—'}</span>
+          </div>`;
+        // 第三名「不晉級」用刪除線 + 灰字
+        const thirdCell = third
+          ? `<div class="feed-group">
+              <span class="group-tag" style="${rankColor(qualified)}">3</span>
+              <span class="feed-team"><span class="rank">3</span>${
+                qualified
+                  ? `<span class="fi fi-${FLAGS[third]||''}"></span>${third}`
+                  : `<span style="color:var(--text-muted);text-decoration:line-through;"><span class="fi fi-${FLAGS[third]||''}"></span>${third}</span>`
+              }</span>
+            </div>`
+          : '';
+        return rankCell('1', w, true) + rankCell('2', s, true) + thirdCell;
       }).join('')
-    : '<p class="empty-hint">小組晉級資訊尚未提供</p>');
+    : '<p class="empty-hint">小組晉級資訊尚未提供</p>';
 
   // ── 32 強渲染
   const r32HTML = R32_SEED_SLOTS.map((slot, idx) => {
@@ -873,8 +875,7 @@ async function render() {
 }
 
 render();
-setInterval(render, 60000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+// 不再 setInterval — 純靜態，使用者按重新整理看新結果
 </script>
 </body>
 </html>
