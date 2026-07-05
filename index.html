@@ -96,14 +96,14 @@ body {
   border-bottom: 1px solid rgba(255,255,255,0.06);
 }
 
-.site-header-inner {
-  max-width: 900px;
+.header-inner {
+  max-width: 1080px;
   margin: 0 auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  height: 52px;
-  gap: 12px;
+  gap: 16px;
+  min-height: 56px;
+  padding: 6px 0;
 }
 
 .site-title {
@@ -112,9 +112,7 @@ body {
   font-weight: 700;
   color: white;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-width: 0;
+  flex-shrink: 0;
 }
 
 .header-actions {
@@ -122,7 +120,63 @@ body {
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
+  margin-left: auto;
 }
+
+/* ── NAV (中間三個 pill) ── */
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+  margin-left: 4px;
+}
+.header-nav a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: rgba(255,255,255,0.7);
+  transition: background 160ms ease, color 160ms ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.header-nav a:hover {
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+.header-nav a.active {
+  background: rgba(255,255,255,0.16);
+  color: white;
+  font-weight: 600;
+}
+
+/* ── 漢堡按鈕 (mobile only) ── */
+.menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.menu-toggle span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: white;
+  border-radius: 1px;
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+.menu-toggle.is-open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.menu-toggle.is-open span:nth-child(2) { opacity: 0; }
+.menu-toggle.is-open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
 .btn-cal {
   display: flex;
@@ -152,11 +206,52 @@ body {
   max-width: 120px;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 767px) {
+  .header-inner { padding: 8px 0; gap: 12px; }
+  .site-title { font-size: 13px; }
+  .header-actions { gap: 6px; }
+  .kofi-btn img { height: 24px; max-width: 100px; }
   .btn-cal .btn-cal-text { display: none; }
   .btn-cal { padding: 6px 8px; }
-  .kofi-btn img { height: 24px; max-width: 100px; }
-  .site-title { font-size: 13px; }
+  .menu-toggle { display: flex; }
+  .header-nav {
+    position: absolute;
+    top: 100%;
+    left: 12px;
+    right: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--navy);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius-md);
+    padding: 8px;
+    margin-top: 8px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity 200ms ease, transform 200ms ease;
+    z-index: 60;
+    gap: 0;
+    margin-left: 0;
+  }
+  .header-nav.is-open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .header-nav a {
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 15px;
+    text-align: left;
+    color: rgba(255,255,255,0.85);
+  }
+  .header-nav a + a { margin-top: 2px; }
+  .header-nav a.active {
+    background: rgba(255,255,255,0.16);
+    color: white;
+  }
 }
 
 /* ── HERO ── */
