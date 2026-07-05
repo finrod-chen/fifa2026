@@ -245,6 +245,38 @@ body {
   margin-top: 2px;
 }
 
+.hero-cta {
+  margin-top: 22px;
+  position: relative;
+}
+
+.hero-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px 11px;
+  background: var(--gold);
+  color: #1a1a1a;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s, transform 0.15s;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+.hero-cta-link:hover {
+  background: #ffd860;
+  transform: translateY(-1px);
+}
+.hero-cta-icon { font-size: 16px; }
+.hero-cta-arrow {
+  font-size: 16px;
+  transition: transform 0.15s;
+}
+.hero-cta-link:hover .hero-cta-arrow {
+  transform: translateX(2px);
+}
+
 /* ── FILTER TABS ── */
 .filter-bar {
   display: flex;
@@ -1273,6 +1305,13 @@ body {
         <div class="hero-stat-num">39</div>
         <div class="hero-stat-label">賽程天數</div>
       </div>
+    </div>
+    <div class="hero-cta">
+      <a href="bracket.html" class="hero-cta-link">
+        <span class="hero-cta-icon" aria-hidden="true">🏆</span>
+        <span class="hero-cta-text">對戰路線圖</span>
+        <span class="hero-cta-arrow" aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
 
