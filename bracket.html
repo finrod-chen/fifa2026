@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a1628">
+<title>2026 對戰路線圖 · 32 強至決賽 · Finrod Chen</title>
+<meta name="description" content="2026 FIFA 世界盃完整對戰路線圖：12 個小組晉級 32 強，一路到決賽的傳統網狀單敗淘汰圖。台灣時間 (UTC+8)。">
+<link rel="canonical" href="https://fifa2026.calcnest.tw/bracket.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2026 世界盃對戰路線圖">
+<meta property="og:title" content="2026 對戰路線圖 · 32 強至決賽">
+<meta property="og:description" content="傳統網狀單敗淘汰對戰表，從 12 個小組晉級一路到冠軍，含即時比分。">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://fifa2026.calcnest.tw/bracket.html">
+<meta property="og:image" content="https://fifa2026.calcnest.tw/og-image.png">
+
+<link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css">
+
+<style>
+:root {
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --surface2: #f0ede8;
+  --text-primary: #1a1814;
+  --text-secondary: #6b6760;
+  --text-muted: #9a9590;
+  --border: rgba(0,0,0,0.08);
+  --border-mid: rgba(0,0,0,0.14);
+  --navy: #0a1628;
+  --gold: #d4a017;
+  --gold-light: #fef3d0;
+  --gold-border: rgba(212,160,23,0.3);
+  --accent: #0a1628;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141210;
+    --surface: #1e1c1a;
+    --surface2: #252320;
+    --text-primary: #f0ede8;
+    --text-secondary: #9a9590;
+    --text-muted: #6b6760;
+    --border: rgba(255,255,255,0.08);
+    --border-mid: rgba(255,255,255,0.14);
+    --navy: #0e1e38;
+    --gold-light: rgba(212,160,23,0.12);
+    --gold-border: rgba(212,160,23,0.25);
+  }
+}
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HEADER ── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(245,244,240,0.92);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+@media (prefers-color-scheme: dark) {
+  .site-header { background: rgba(20,18,16,0.92); }
+}
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.header-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.header-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.header-title a:hover { color: var(--gold); }
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.header-nav a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  transition: background 160ms ease, color 160ms ease;
+}
+.header-nav a:hover {
+  background: var(--surface2);
+  color: var(--text-primary);
+}
+.header-nav a.active {
+  background: var(--navy);
+  color: #fff;
+}
+
+/* ── HERO ── */
+.hero {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 56px 24px 24px;
+}
+.hero h1 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+.hero h1 .accent { color: var(--gold); }
+.hero p {
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 640px;
+}
+.hero .breadcrumb {
+  margin-top: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.hero .breadcrumb a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.hero .breadcrumb a:hover { color: var(--gold); }
+
+/* ── LEGEND ── */
+.legend {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.legend-dot.live { background: #ef4444; }
+.legend-dot.tbd { background: var(--text-muted); }
+.legend-dot.done { background: #16a34a; }
+
+/* ── BRACKET ── */
+.bracket-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 20px 24px 80px;
+  scrollbar-color: var(--border-mid) transparent;
+}
+.bracket {
+  display: flex;
+  flex-direction: row;
+  gap: 28px;
+  min-width: 1280px;
+  margin: 0 auto;
+  padding: 0 auto;
+}
+
+/* 一個 round (column) */
+.round {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  flex: 1 1 0;
+  min-width: 180px;
+  gap: 12px;
+}
+.round-label {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-primary);
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 4px;
+}
+.round-label .round-meta {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* 一個 match 卡片 */
+.match {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  position: relative;
+  transition: border-color 200ms ease, transform 160ms ease;
+}
+.match:hover {
+  border-color: var(--border-mid);
+  transform: translateY(-1px);
+}
+.match.done { border-color: var(--border-mid); }
+.match.live { border-color: #ef4444; box-shadow: 0 0 0 2px rgba(239,68,68,0.18); }
+.match-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+}
+.match-row + .match-row { border-top: 1px dashed var(--border); margin-top: 3px; padding-top: 5px; }
+.match-team {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.match-flag {
+  width: 18px;
+  height: 13px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--border);
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+.fi { display: inline-block; width: 18px; height: 13px; vertical-align: middle; border-radius: 1px; }
+.match-name {
+  font-size: 13px;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.match-name.tbd { color: var(--text-muted); font-style: italic; }
+.match-score {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  min-width: 22px;
+  text-align: center;
+}
+.match-score.tbd { color: var(--text-muted); font-weight: 500; }
+.match-score.live { color: #ef4444; }
+.match-row.winner .match-name { font-weight: 700; }
+.match-row.winner::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.match-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+.match-meta .pill {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--surface2);
+  color: var(--text-secondary);
+}
+.match-meta .pill.aet { color: #b45309; background: rgba(212,160,23,0.12); }
+.match-meta .pill.pk { color: #7c3aed; background: rgba(124,58,237,0.10); }
+.match-meta .pill.live { color: #b91c1c; background: rgba(239,68,68,0.10); }
+.match-meta .date { color: var(--text-muted); }
+
+/* 連接線 */
+.match[data-seed]::after { content: attr(data-seed); position: absolute; bottom: -8px; right: 8px; font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-muted); opacity: 0; transition: opacity 200ms ease; }
+.match:hover[data-seed]::after { opacity: 1; }
+
+/* Vertical stems for connectors */
+.bracket svg.connectors {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  z-index: 0;
+}
+.round > * { position: relative; z-index: 1; }
+
+/* Feed-in column (小組來源) — 小型 group pill list */
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-width: 200px;
+}
+.feed-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.feed-group .group-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 4px;
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+.feed-group .feed-team {
+  font-size: 12px;
+  color: var(--text-primary);
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.feed-group .feed-team .rank {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+.feed-group .feed-team .fi {
+  width: 14px; height: 10px; margin-right: 4px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .header-inner { padding: 12px 16px; }
+  .hero { padding: 36px 16px 16px; }
+  .bracket-wrap { padding: 16px 12px 60px; }
+  .legend { padding: 0 16px 16px; }
+  .bracket { min-width: 1100px; gap: 20px; }
+}
+
+/* ── FOOTER ── */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.site-footer a { color: var(--text-secondary); text-decoration: none; }
+.site-footer a:hover { color: var(--gold); }
+
+.empty-hint {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-title">
+      <a href="https://fifa2026.calcnest.tw/">2026 世界盃賽程</a>　·　對戰路線圖
+    </div>
+    <nav class="header-nav">
+      <a href="https://fifa2026.calcnest.tw/">賽程表</a>
+      <a href="https://fifa2026.calcnest.tw/bracket.html" class="active">對戰路線圖</a>
+      <a href="https://fifa2026.calcnest.tw/fifa-world-cup-2026_zh-TW.ics">行事曆</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="breadcrumb"><a href="https://fifa2026.calcnest.tw/">賽程表</a> / 對戰路線圖</p>
+  <h1>從 12 個小組晉級 <span class="accent">32 強</span> · 一路到 <span class="accent">冠軍</span></h1>
+  <p>單敗淘汰路線圖：12 組 24 隊晉級 + 8 個最佳第三 = 32 隊，經 6 輪淘汰至冠軍。即時比分、晉級狀態、PK/AET 標記一次展開。</p>
+</section>
+
+<section class="legend">
+  <span class="legend-item"><span class="legend-dot done"></span>已完成 · 勝者粗體 + 金點</span>
+  <span class="legend-item"><span class="legend-dot live"></span>比賽進行中</span>
+  <span class="legend-item"><span class="legend-dot tbd"></span>尚未進行</span>
+  <span class="legend-item" style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-muted);">PST 04:00 — UPDATE 自動每分鐘更新</span>
+</section>
+
+<section class="bracket-wrap">
+  <div class="bracket" id="bracket">
+    <p class="empty-hint">讀取賽事資料中…</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>2026 FIFA 世界盃 對戰路線圖 · <a href="https://fifa2026.calcnest.tw/">回到賽程表</a> · Data via football-data.org</p>
+</footer>
+
+<script>
+// ─────────────────────────────────────────────────────────────
+//  自帶資料副本 (與 index.html 同步) — 改 MATCHES 時兩邊要同步
+// ─────────────────────────────────────────────────────────────
+const FLAGS = {
+  '墨西哥':'mx','南非':'za','韓國':'kr','捷克':'cz','加拿大':'ca',
+  '波赫':'ba','卡達':'qa','瑞士':'ch','巴西':'br','摩洛哥':'ma',
+  '美國':'us','巴拉圭':'py','澳大利亞':'au','土耳其':'tr','海地':'ht',
+  '蘇格蘭':'gb-sct','德國':'de','庫拉索':'cw','荷蘭':'nl','日本':'jp',
+  '象牙海岸':'ci','厄瓜多':'ec','瑞典':'se','突尼西亞':'tn','比利時':'be',
+  '埃及':'eg','西班牙':'es','維德角':'cv','沙烏地阿拉伯':'sa','烏拉圭':'uy',
+  '伊朗':'ir','紐西蘭':'nz','法國':'fr','塞內加爾':'sn','伊拉克':'iq',
+  '挪威':'no','阿根廷':'ar','阿爾及利亞':'dz','奧地利':'at','約旦':'jo',
+  '葡萄牙':'pt','剛果（金）':'cd','英格蘭':'gb-eng','克羅埃西亞':'hr',
+  '烏茲別克':'uz','哥倫比亞':'co','迦納':'gh','巴拿馬':'pa',
+};
+
+const MONTHS = ['','1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+
+// MATCHES — 透過 fetch('/matches.json') 取, 與 index.html 的 MATCHES 同源
+// (改 MATCHES 後重跑 npm run deploy, 一份 dist/matches.json 就同步兩站)
+let MATCHES = [];
+async function loadMatches() {
+  try {
+    const r = await fetch('/matches.json', { cache: 'no-store' });
+    if (r.ok) MATCHES = await r.json();
+  } catch (_) { /* fallback empty */ }
+}
+
+// ─────────────────────────────────────────────────────────────
+//  晉級名單 (12 組冠軍 + 4 個亞軍 + 8 個最佳第三) — 32 隊
+//  從 index.html 的 STANDINGS / best-thirds 推導；先以靜態數字填，
+//  渲染時再由 fetchScores 從 /api/standings 補上
+// ─────────────────────────────────────────────────────────────
+const GROUP_LABELS = ['A','B','C','D','E','F','G','H','I','J','K','L'];
+
+// 32 強晉級位（依 FIFA 規則：12 小組前 2 名 + 8 個最佳第三）
+// 排名依字母順序分入淘汰賽位置 1~32
+// 預設 placeholder；fetch 時對照最佳第三晉級結果計算實際隊伍
+const R32_SEED_SLOTS = [
+  // (group, position): 1=組冠軍, 2=組亞軍, 3=第三名(僅部分晉級)
+  // 32 強標準位: 1A vs 2C, 1B vs 3ACDEFH, 1D vs 3BCEFIJ, 1E vs 3ACDH...
+  // 完整位: https://en.wikipedia.org/wiki/2026_FIFA_World_Cup#Knockout_stage
+  { id: 'r32-1', a: '1A', b: '2C' },
+  { id: 'r32-2', a: '1C', b: '2A' },
+  { id: 'r32-3', a: '1B', b: '3ACDEFH' },
+  { id: 'r32-4', a: '1F', b: '3BCEFIJ' },
+  { id: 'r32-5', a: '1D', b: '3BCEFIJ' },
+  { id: 'r32-6', a: '1E', b: '3ACDH' },
+  { id: 'r32-7', a: '1I', b: '3CEFIJ' },
+  { id: 'r32-8', a: '1G', b: '3BCEFIJ' },
+  { id: 'r32-9', a: '1H', b: '3ACDH' },
+  { id: 'r32-10', a: '1J', b: '3ACDH' },
+  { id: 'r32-11', a: '1K', b: '3BCEFIJ' },
+  { id: 'r32-12', a: '1L', b: '3CEFIJ' },
+  { id: 'r32-13', a: '2D', b: '2B' },
+  { id: 'r32-14', a: '2E', b: '2F' },
+  { id: 'r32-15', a: '2G', b: '2H' },
+  { id: 'r32-16', a: '2K', b: '2L' },
+];
+
+const R16_PAIRS = [
+  ['r32-1','r32-2'], ['r32-3','r32-4'], ['r32-5','r32-6'],
+  ['r32-7','r32-8'], ['r32-9','r32-10'], ['r32-11','r32-12'],
+  ['r32-13','r32-14'], ['r32-15','r32-16'],
+];
+
+const QF_PAIRS = [['r16-1','r16-2'],['r16-3','r16-4'],['r16-5','r16-6'],['r16-7','r16-8']];
+const SF_PAIRS = [['qf-1','qf-2'], ['qf-3','qf-4']];
+const FINAL_PAIR = ['sf-1','sf-2'];
+
+// ─────────────────────────────────────────────────────────────
+//  從 /api/standings 取小組排名 → 推導晉級隊伍
+//  從 /api/scores 取淘汰賽已完成場的比分
+// ─────────────────────────────────────────────────────────────
+async function fetchStandings() {
+  try {
+    const res = await fetch('/api/standings', { cache: 'no-store' });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch (_) { return null; }
+}
+
+async function fetchScores() {
+  try {
+    const res = await fetch('/api/scores', { cache: 'no-store' });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data.matches || [];
+  } catch (_) { return null; }
+}
+
+// 將 fetch 來的 apiMatches 對到 MATCHES（透過 id 或 date+time+teams）
+function mergeScores(MATCHES, apiMatches) {
+  const byId = {};
+  const byKey = {};
+  MATCHES.forEach(m => {
+    if (m.id != null) byId[m.id] = m;
+    const k = m.date + ' ' + m.time;
+    if (!byKey[k]) byKey[k] = [];
+    byKey[k].push(m);
+  });
+  apiMatches.forEach(am => {
+    let m = am.id != null ? byId[am.id] : null;
+    if (!m) {
+      const candidates = byKey[am.date + ' ' + am.time] || [];
+      for (const c of candidates) {
+        if ((!am.home || c.home === am.home) && (!am.away || c.away === am.away)) { m = c; break; }
+      }
+      if (!m && candidates.length) m = candidates[0];
+    }
+    if (!m) return;
+    if (am.id) m.id = am.id;
+    if (am.home && m.home !== am.home) m.home = am.home;
+    if (am.away && m.away !== am.away) m.away = am.away;
+    if (am.hs !== undefined) { m.hs = am.hs; m.as = am.as; }
+    if (am.aet != null) m.aet = am.aet;
+    if (am.pk != null) m.pk = am.pk;
+    if (am.live != null) m.live = am.live;
+  });
+}
+
+// ─────────────────────────────────────────────────────────────
+//  從 standings 推導晉級隊伍
+// ─────────────────────────────────────────────────────────────
+function deriveAdvancers(standingsData) {
+  // standingsData.standings: { 'A': [{team, pts, gd, gf, ga, ...}, ...], ... }
+  // 12 組前 2 名 → 24 隊；最佳第三取 8 個
+  // 第三名晉級隊伍來自 api 回傳的 qualified_thirds
+  if (!standingsData || !standingsData.standings) return null;
+  const adv = { winners: {}, seconds: {}, thirds: [], qualifiedThirds: standingsData.qualified_thirds || [] };
+  Object.entries(standingsData.standings).forEach(([grp, teams]) => {
+    if (Array.isArray(teams) && teams.length >= 2) {
+      adv.winners[grp] = teams[0].team;
+      adv.seconds[grp] = teams[1].team;
+      adv.thirds[grp] = teams[2]?.team || null;
+    }
+  });
+  return adv;
+}
+
+// 32 強對戰雙方，由 seed slot 的 "1A/2C/3ACDEFH" 解析實際隊伍
+function resolveR32Match(slot, adv) {
+  function pick(token) {
+    // token like "1A" / "2C" / "3ACDEFH"
+    const m = token.match(/^(\d)([A-L]+)$/);
+    if (!m) return null;
+    const pos = parseInt(m[1]);
+    const groups = m[2].split('');
+    let candidates = [];
+    if (pos === 1) candidates = groups.map(g => adv.winners[g]).filter(Boolean);
+    else if (pos === 2) candidates = groups.map(g => adv.seconds[g]).filter(Boolean);
+    else if (pos === 3) {
+      // 第三名只取符合「8 個最佳第三」的組
+      const qualified = adv.qualifiedThirds || [];
+      candidates = groups.filter(g => qualified.includes(g)).map(g => adv.thirds[g]).filter(Boolean);
+    }
+    return candidates[0] || null;
+  }
+  return {
+    homeSlot: slot.a,
+    awaySlot: slot.b,
+    homeTeam: pick(slot.a),
+    awayTeam: pick(slot.b),
+  };
+}
+
+// 取得 r32 階段實際進行中的場（用 date + 兩個隊伍名 + 階段）
+function findR32MatchFor(slot, MATCHES) {
+  // 由 id 或兩個 slot 名去查
+  return MATCHES.filter(m => m.phase === 'r32' && isMatchInSlot(m, slot, MATCHES));
+}
+
+// 給定 r32 場次，用兩個隊伍名對到 api.standings 的位置 (1A/2C...)
+function deriveSlotFromMatch(match, adv) {
+  if (!adv) return null;
+  for (const [grp, t] of Object.entries(adv.winners)) {
+    if (match.home === t) return { slot: '1' + grp, team: t, role: 'homeWinner' };
+    if (match.away === t) return { slot: '1' + grp, team: t, role: 'awayWinner' };
+  }
+  for (const [grp, t] of Object.entries(adv.seconds)) {
+    if (match.home === t) return { slot: '2' + grp, team: t, role: 'homeSecond' };
+    if (match.away === t) return { slot: '2' + grp, team: t, role: 'awaySecond' };
+  }
+  return null;
+}
+
+// ─────────────────────────────────────────────────────────────
+//  Render — 6 columns: [Group feeds] [32] [16] [8] [4] [2] [CHAMPION]
+//  我們選 7 columns 顯示：
+//    Column 0: 小組晉級 feed (12 組 × 2~3 隊)
+//    Column 1: 32 強 (R32)
+//    Column 2: 16 強 (R16)
+//    Column 3: 8 強 (QF)
+//    Column 4: 4 強 (SF)
+//    Column 5: 決賽 + 季軍戰 (Final / 3rd)
+//    Column 6: 冠軍 (Champion)
+// ─────────────────────────────────────────────────────────────
+function flagImg(teamName) {
+  const code = FLAGS[teamName];
+  if (!code) return '<span class="match-flag" aria-hidden="true"></span>';
+  return `<span class="fi fi-${code}" aria-hidden="true"></span>`;
+}
+
+function matchCard(match, label = '') {
+  const isTbd = match.home === '待定' || match.away === '待定';
+  const live = !!match.live;
+  const hasScore = !isTbd && (match.hs !== undefined && match.as !== undefined);
+  let homeWin = false, awayWin = false;
+  if (hasScore && !live) {
+    if (match.pk) { homeWin = match.pk.h > match.pk.a; awayWin = !homeWin; }
+    else if (match.hs > match.as) homeWin = true;
+    else if (match.as > match.hs) awayWin = true;
+  }
+  const classes = ['match'];
+  if (live) classes.push('live');
+  else if (hasScore) classes.push('done');
+  if (isTbd) classes.push('tbd');
+
+  // 渲染比分
+  function score(m, isWinner, tbd) {
+    if (tbd || m.hs === undefined) return '<span class="match-score tbd">—</span>';
+    return `<span class="match-score${live ? ' live' : ''}">${m.hs}</span>`;
+  }
+  function scoreA(m, isWinner, tbd) {
+    if (tbd || m.as === undefined) return '<span class="match-score tbd">—</span>';
+    return `<span class="match-score${live ? ' live' : ''}">${m.as}</span>`;
+  }
+
+  // meta (date / PK / AET)
+  let metaBits = [];
+  if (match.date) {
+    const d = new Date(match.date + 'T12:00:00');
+    metaBits.push(`<span class="pill date">${(d.getMonth()+1)+'/'+d.getDate()} · ${match.time}</span>`);
+  }
+  if (match.live) metaBits.push('<span class="pill live">● LIVE</span>');
+  if (match.aet) metaBits.push('<span class="pill aet">AET</span>');
+  if (match.pk) metaBits.push(`<span class="pill pk">PK ${match.pk.h}-${match.pk.a}</span>`);
+  const metaHTML = metaBits.length ? `<div class="match-meta">${metaBits.join('')}</div>` : '';
+
+  return `
+    <div class="${classes.join(' ')}" data-match="${match.date} ${match.time}">
+      <div class="match-row${homeWin ? ' winner' : ''}">
+        <div class="match-team">
+          ${flagImg(match.home)}
+          <span class="match-name ${isTbd && match.home === '待定' ? 'tbd' : ''}">${match.home}</span>
+        </div>
+        ${score(match, homeWin, isTbd || match.hs === undefined)}
+      </div>
+      <div class="match-row${awayWin ? ' winner' : ''}">
+        <div class="match-team">
+          ${flagImg(match.away)}
+          <span class="match-name ${isTbd && match.away === '待定' ? 'tbd' : ''}">${match.away}</span>
+        </div>
+        ${scoreA(match, awayWin, isTbd || match.as === undefined)}
+      </div>
+      ${metaHTML}
+    </div>
+  `;
+}
+
+// 32 強對應的 MATCHES 場次
+function findR32Between(teamA, teamB, MATCHES) {
+  // 32 強 MATCHES 的 home/away 已知，先用 teamA / teamB 模糊配對
+  // 從 api 補上後 home/away 會是晉級隊員
+  return MATCHES.find(m =>
+    m.phase === 'r32' &&
+    ((m.home === teamA && m.away === teamB) || (m.home === teamB && m.away === teamA))
+  );
+}
+
+// 計算晉級結果
+function winnerOf(m) {
+  if (!m) return null;
+  if (m.hs === undefined || m.live) return null;
+  if (m.pk) return m.pk.h > m.pk.a ? m.home : m.away;
+  if (m.hs > m.as) return m.home;
+  if (m.as > m.hs) return m.away;
+  if (m.hs === m.as) return null; // 還沒踢 PK
+  return null;
+}
+
+async function render() {
+  if (MATCHES.length === 0) await loadMatches();
+  const standings = await fetchStandings();
+  const apiMatches = await fetchScores();
+  if (apiMatches && apiMatches.length) mergeScores(MATCHES, apiMatches);
+
+  const adv = deriveAdvancers(standings);
+
+  // 強制 fallback：若 api 不在，改用 MATCHES 自己計算
+  if (!adv) {
+    const fbAdv = { winners:{}, seconds:{}, thirds:{}, qualifiedThirds:[] };
+    MATCHES.filter(m => m.phase === 'group').forEach(m => {
+      // 暫無 group 結構 — fallback 留空
+    });
+  }
+
+  // ── 組 feed: 12 組前幾名 (來自 adv) 或備援從 MATCHES 取
+  const feedHTML = (adv
+    ? GROUP_LABELS.map(g => {
+        const w = adv.winners[g];
+        const s = adv.seconds[g];
+        const t = adv.thirds[g];
+        const qualified = (adv.qualifiedThirds||[]).includes(g);
+        return `<div class="feed-group">
+          <span class="group-tag">${g}</span>
+          <span class="feed-team"><span class="rank">1.</span>${w ? `<span class="fi fi-${FLAGS[w]||''}"></span>${w}` : '—'}</span>
+        </div>
+        <div class="feed-group">
+          <span class="group-tag" style="background:var(--surface2);color:var(--text-secondary);">${g}</span>
+          <span class="feed-team"><span class="rank">2.</span>${s ? `<span class="fi fi-${FLAGS[s]||''}"></span>${s}` : '—'}</span>
+        </div>
+        ${t ? `<div class="feed-group">
+          <span class="group-tag" style="background:${qualified?'var(--gold)':'var(--surface2)'};color:${qualified?'#fff':'var(--text-secondary)'};">${g}</span>
+          <span class="feed-team"><span class="rank">3.</span>${qualified?'<span class="fi fi-'+(FLAGS[t]||'')+'"></span>'+t:'<span style="color:var(--text-muted)">'+t+' (未晉級)</span>'}</span>
+        </div>` : ''}`;
+      }).join('')
+    : '<p class="empty-hint">小組晉級資訊尚未提供</p>');
+
+  // ── 32 強渲染
+  const r32HTML = R32_SEED_SLOTS.map((slot, idx) => {
+    const resolved = adv ? resolveR32Match(slot, adv) : null;
+    // 從 MATCHES 找：date 是 06-29 ~ 07-04 之 r32 的第 idx 場
+    // 用 idx 排序 MATCHES 內的 r32
+    const sortedR32 = MATCHES
+      .filter(m => m.phase === 'r32')
+      .slice()
+      .sort((a,b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+    const m = sortedR32[idx];
+    const matchObj = m || {
+      date: '2026-06-29', time: '00:00',
+      home: resolved?.homeTeam || slot.a,
+      away: resolved?.awayTeam || slot.b,
+      phase: 'r32',
+    };
+    if (resolved && !matchObj.home.includes(resolved.homeTeam)) {
+      // 用 resolve 出來的隊名取代
+      matchObj.home = resolved.homeTeam || matchObj.home;
+      matchObj.away = resolved.awayTeam || matchObj.away;
+    }
+    return matchCard(matchObj);
+  }).join('');
+
+  // 16 強對應 MATCHES (r16)
+  const r16Matches = MATCHES
+    .filter(m => m.phase === 'r16')
+    .sort((a,b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+  // r16 預設有 8 場，索引到 MATCHES
+  const r16HTML = (r16Matches.length ? r16Matches : Array.from({length:8},()=>({home:'待定',away:'待定',date:'2026-07-05',time:'00:00',phase:'r16'})))
+    .map(m => matchCard(m)).join('');
+
+  // qf
+  const qfMatches = MATCHES.filter(m => m.phase==='qf').sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
+  const qfHTML = (qfMatches.length ? qfMatches : Array.from({length:4},()=>({home:'待定',away:'待定',date:'2026-07-10',time:'00:00',phase:'qf'})))
+    .map(m => matchCard(m)).join('');
+
+  // sf
+  const sfMatches = MATCHES.filter(m => m.phase==='sf').sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
+  const sfHTML = (sfMatches.length ? sfMatches : Array.from({length:2},()=>({home:'待定',away:'待定',date:'2026-07-14',time:'00:00',phase:'sf'})))
+    .map(m => matchCard(m)).join('');
+
+  // final
+  const finalMatch = MATCHES.find(m => m.phase === 'final');
+  const finalHTML = finalMatch ? matchCard(finalMatch) : matchCard({home:'待定',away:'待定',date:'2026-07-19',time:'04:00',phase:'final'});
+
+  // 3rd place
+  const thirdMatch = MATCHES.find(m => m.phase === '3rd');
+  const thirdHTML = thirdMatch ? matchCard(thirdMatch) : matchCard({home:'待定',away:'待定',date:'2026-07-18',time:'00:00',phase:'3rd'});
+
+  // 冠軍框 — 顯示 winnerOf(finalMatch) 或 TBD
+  const champion = finalMatch ? winnerOf(finalMatch) : null;
+  const championHTML = champion
+    ? `<div class="match done" style="border:2px solid var(--gold);background:linear-gradient(135deg,var(--gold-light),var(--surface));text-align:center;padding:18px 12px;">
+        <div style="font-family:'Noto Serif TC',serif;font-size:13px;font-weight:700;color:var(--gold);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;">★ 冠軍 ★</div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          ${flagImg(champion)}
+          <div style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:700;color:var(--text-primary);">${champion}</div>
+        </div>
+       </div>`
+    : `<div class="match" style="text-align:center;padding:24px 12px;color:var(--text-muted);">
+        <div style="font-family:'Noto Serif TC',serif;font-size:13px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;color:var(--text-secondary);">★ 冠軍 ★</div>
+        <div style="font-size:18px;">尚未產生</div>
+       </div>`;
+
+  document.getElementById('bracket').innerHTML = `
+    <aside class="feed">
+      <div class="round-label">小組晉級<span class="round-meta">12 GROUPS</span></div>
+      ${feedHTML}
+    </aside>
+
+    <div class="round">
+      <div class="round-label">三十二強<span class="round-meta">ROUND OF 32</span></div>
+      ${r32HTML}
+    </div>
+
+    <div class="round">
+      <div class="round-label">十六強<span class="round-meta">ROUND OF 16</span></div>
+      ${r16HTML}
+    </div>
+
+    <div class="round">
+      <div class="round-label">半準決賽<span class="round-meta">QUARTERS</span></div>
+      ${qfHTML}
+    </div>
+
+    <div class="round">
+      <div class="round-label">準決賽<span class="round-meta">SEMIS</span></div>
+      ${sfHTML}
+    </div>
+
+    <div class="round" style="min-width:200px;">
+      <div class="round-label">決賽 / 季軍戰<span class="round-meta">FINAL · 3RD</span></div>
+      ${finalHTML}
+      ${thirdHTML}
+    </div>
+
+    <div class="round" style="min-width:160px;">
+      <div class="round-label">冠軍<span class="round-meta">★ CHAMPION ★</span></div>
+      ${championHTML}
+    </div>
+  `;
+}
+
+render();
+setInterval(render, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+</script>
+</body>
+</html>
