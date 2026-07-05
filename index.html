@@ -1272,8 +1272,13 @@ body {
 <body>
 
 <header class="site-header">
-  <div class="site-header-inner">
+  <div class="header-inner">
     <span class="site-title">⚽ 2026 國際足總世界盃賽程表</span>
+    <nav class="header-nav" id="header-nav">
+      <a href="./" class="active">賽程表</a>
+      <a href="./bracket.html">對戰路線圖</a>
+      <a href="./fifa-world-cup-2026_zh-TW.ics">行事曆</a>
+    </nav>
     <div class="header-actions">
       <a href="https://calendar.google.com/calendar/embed?src=72b290894aa6400f9ceada33086893e99e2008e5d5a2530bd15c3e4e2d1290ea%40group.calendar.google.com&ctz=Asia%2FTaipei"
          class="btn-cal" title="訂閱賽程日曆">
@@ -1284,6 +1289,9 @@ body {
         <img src="https://storage.ko-fi.com/cdn/kofi3.png?v=6" alt="Buy Me a Coffee at ko-fi.com">
       </a>
     </div>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="開啟選單" aria-expanded="false" aria-controls="header-nav">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 
@@ -2253,6 +2261,27 @@ function renderBestThirds(groups) {
 
 loadStandings();
 standingsTimer = setInterval(loadStandings, STANDINGS_REFRESH_MS);
+
+// ── 漢堡選單 toggle (mobile) ──
+const menuToggle = document.getElementById('menu-toggle');
+const headerNav = document.getElementById('header-nav');
+if (menuToggle && headerNav) {
+  menuToggle.addEventListener('click', () => {
+    const open = headerNav.classList.toggle('is-open');
+    menuToggle.classList.toggle('is-open', open);
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+  });
+  // 點 link 後自動收合
+  headerNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      headerNav.classList.remove('is-open');
+      menuToggle.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', '開啟選單');
+    });
+  });
+}
 </script>
 </body>
 </html>
