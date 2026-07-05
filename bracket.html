@@ -141,27 +141,6 @@ body {
   margin-left: auto;
 }
 
-.btn-cal {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 500;
-  font-family: 'Noto Sans TC', sans-serif;
-  text-decoration: none;
-  background: rgba(255,255,255,0.1);
-  color: white;
-  border: 1px solid rgba(255,255,255,0.2);
-  transition: background 0.15s;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.btn-cal:hover { background: rgba(255,255,255,0.18); }
-.btn-cal svg { flex-shrink: 0; }
-.btn-cal .btn-cal-text { color: inherit; }
-
 .kofi-btn img {
   height: 28px;
   border-radius: 6px;
@@ -170,8 +149,6 @@ body {
 }
 
 @media (max-width: 480px) {
-  .btn-cal .btn-cal-text { display: none; }
-  .btn-cal { padding: 6px 8px; }
   .kofi-btn img { height: 24px; max-width: 100px; }
 }
 
@@ -551,14 +528,10 @@ body {
     <nav class="header-nav" id="header-nav">
       <a href="https://fifa2026.calcnest.tw/">賽程表</a>
       <a href="https://fifa2026.calcnest.tw/bracket.html" class="active">對戰路線圖</a>
-      <a href="https://fifa2026.calcnest.tw/fifa-world-cup-2026_zh-TW.ics">行事曆</a>
+      <a href="https://fifa2026.calcnest.tw/fifa-world-cup-2026_zh-TW.ics" download>行事曆</a>
+      <a href="https://calendar.google.com/calendar/embed?src=72b290894aa6400f9ceada33086893e99e2008e5d5a2530bd15c3e4e2d1290ea%40group.calendar.google.com&ctz=Asia%2FTaipei" target="_blank" rel="noopener">Google 日曆</a>
     </nav>
     <div class="header-actions">
-      <a href="https://calendar.google.com/calendar/embed?src=72b290894aa6400f9ceada33086893e99e2008e5d5a2530bd15c3e4e2d1290ea%40group.calendar.google.com&ctz=Asia%2FTaipei"
-         class="btn-cal" title="訂閱賽程日曆">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span class="btn-cal-text">訂閱日曆</span>
-      </a>
       <a href="https://ko-fi.com/finrodchen" target="_blank" rel="noopener" class="kofi-btn" title="Buy me a coffee">
         <img src="https://storage.ko-fi.com/cdn/kofi3.png?v=6" alt="Buy Me a Coffee at ko-fi.com">
       </a>
