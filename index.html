@@ -460,7 +460,8 @@ body {
 
 /* ── 小組賽（已完成） stage 區塊（賽程表內，與既有摺疊同樣風格） ── */
 .group-stage,
-.r32-stage {
+.r32-stage,
+.r16-stage {
   margin-bottom: 28px;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -469,7 +470,8 @@ body {
   overflow: hidden;
 }
 .group-stage-title,
-.r32-stage-title {
+.r32-stage-title,
+.r16-stage-title {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -481,16 +483,19 @@ body {
   min-width: 0;
 }
 .group-stage-icon,
-.r32-stage-icon { font-size: 18px; }
+.r32-stage-icon,
+.r16-stage-icon { font-size: 18px; }
 .group-stage-meta,
-.r32-stage-meta {
+.r32-stage-meta,
+.r16-stage-meta {
   font-family: 'Noto Sans TC', sans-serif;
   font-size: 12px;
   font-weight: 500;
   color: var(--text-secondary);
   margin-left: 8px;
 }
-.r32-stage {
+.r32-stage,
+.r16-stage {
   /* 視覺上跟小組賽區隔：用金色細邊強調「淘汰賽已完成」*/
   border-color: var(--gold-border);
   background:
