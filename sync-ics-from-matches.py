@@ -79,6 +79,12 @@ def update_desc(ev_match):
         if dt_utc.strftime('%Y%m%dT%H%M00Z') == dtstart:
             if cand.get('hs') is not None:
                 score = f' · 比分 {cand["hs"]}:{cand["as"]}'
+                if cand.get('aet'):
+                    score += '（延長賽）'
+                if cand.get('pk'):
+                    ph, pa = cand['pk']['h'], cand['pk']['a']
+                    winner = cand['home'] if ph > pa else cand['away']
+                    score += f' · PK {ph}-{pa} {winner}晉級'
             break
     new_desc = f'{phase_cn}{score}'
     if desc_m:
