@@ -16,8 +16,8 @@ matches = json.loads(Path('matches.json').read_text(encoding='utf-8'))
 # Build lookup: (date, time) → entry from matches.json
 edits = {}
 for m in matches:
-    if m.get('phase') != 'r16':
-        continue  # only r16 needs the team names filled in (r32 already has them)
+    if m.get('phase') not in ('r16', 'qf'):
+        continue  # r32 already has names hardcoded; r16 + qf sync team names from matches.json
     key = (m['date'], m['time'])
     edits[key] = {
         'home': m['home'],
@@ -34,7 +34,7 @@ content = INDEX_HTML.read_text(encoding='utf-8')
 # Locate the MATCHES array — find lines with r16 entries (待定 ones)
 # Pattern: {date:'YYYY-MM-DD',time:'HH:MM',home:'待定',away:'待定',phase:'r16'}
 pattern = re.compile(
-    r"\{date:'(2026-\d{2}-\d{2})',time:'(\d{2}:\d{2})',home:'待定',away:'待定',phase:'r16'\}"
+    r"\{date:'(2026-\d{2}-\d{2})',time:'(\d{2}:\d{2})',home:'待定',away:'待定',phase:'(r16|qf)'\}"
 )
 
 def replace(m):
@@ -44,7 +44,7 @@ def replace(m):
         e = edits[key]
         # keep id field if any was after phase; we'll preserve it
         # Match had no id field, so just produce a clean one
-        return f"{{date:'{date}',time:'{time}',home:'{e['home']}',away:'{e['away']}',phase:'r16'}}"
+        return f"{{date:'{date}',time:'{time}',home:'{e['home']}',away:'{e['away']}',phase:'{m.group(3)}'}}"
     return m.group(0)
 
 new_content, count = pattern.subn(replace, content)

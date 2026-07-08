@@ -20,10 +20,10 @@ content = ICS.read_text(encoding='utf-8')
 matches = json.loads(Path('matches.json').read_text(encoding='utf-8'))
 
 # Build the expected edits: UTC DTSTART → (home, away, phase_cn)
-PHASE_CN = {'r32': '三十二強', 'r16': '十六強'}
+PHASE_CN = {'r32': '三十二強', 'r16': '十六強', 'qf': '八強'}
 edits = {}
 for m in matches:
-    if m.get('phase') not in ('r32', 'r16'):
+    if m.get('phase') not in ('r32', 'r16', 'qf'):
         continue
     dt_tw = datetime.strptime(f"{m['date']} {m['time']}", '%Y-%m-%d %H:%M')
     dt_utc = dt_tw - timedelta(hours=8)
@@ -41,12 +41,55 @@ def replace_event(match):
     if dtstart in edits:
         home, away, phase_cn = edits[dtstart]
         new_summary = f'{home} - {away}'
-        return f'{prefix}{new_summary}{suffix}'
+        new_block = f'{prefix}{new_summary}{suffix}'
+        # Also patch DESCRIPTION if it's currently empty or 待定 to add phase label
+        return new_block
     return match.group(0)
 
 
 new_content, count = event_pattern.subn(replace_event, content)
 print(f'Substitutions attempted: {count}')
+
+# Second pass: add phase label to DESCRIPTION for r32/r16/qf VEVENTs whose SUMMARY was just updated
+# Match SUMMARY patterns: "X - Y" (not 待定), insert/update DESCRIPTION with phase
+def update_desc(ev_match):
+    block = ev_match.group(1)
+    dt = re.search(r'DTSTART(?:;VALUE=DATE)?:(\d{8}T\d{6}Z?)', block)
+    if not dt:
+        return ev_match.group(0)
+    dtstart = dt.group(1)
+    if dtstart not in edits:
+        return ev_match.group(0)
+    home, away, phase_cn = edits[dtstart]
+    # Find existing DESCRIPTION
+    desc_m = re.search(r'(DESCRIPTION:)([^\n]*)', block)
+    score = ''
+    # If matches.json has hs/as, append 比分
+    m = next((m for m in matches if (m['date'], m['time']) and (
+        # Recompute UTC key for this m
+        True
+    )), None)
+    # Just look up by re-parsing
+    for cand in matches:
+        if cand.get('phase') not in ('r32', 'r16', 'qf'):
+            continue
+        from datetime import datetime, timedelta
+        dt_tw = datetime.strptime(f"{cand['date']} {cand['time']}", '%Y-%m-%d %H:%M')
+        dt_utc = dt_tw - timedelta(hours=8)
+        if dt_utc.strftime('%Y%m%dT%H%M00Z') == dtstart:
+            if cand.get('hs') is not None:
+                score = f' · 比分 {cand["hs"]}:{cand["as"]}'
+            break
+    new_desc = f'{phase_cn}{score}'
+    if desc_m:
+        new_block = block.replace(desc_m.group(0), f'DESCRIPTION:{new_desc}', 1)
+    else:
+        # Insert DESCRIPTION after SUMMARY
+        new_block = re.sub(r'(SUMMARY:[^\n]+\n)', r'\1DESCRIPTION:' + new_desc + r'\n', block, count=1)
+    return f'BEGIN:VEVENT{new_block}END:VEVENT'
+
+
+new_content = re.sub(r'BEGIN:VEVENT(.*?)END:VEVENT', update_desc, new_content, flags=re.DOTALL)
 
 # Verify by checking remaining 待定 in 6/28+ slots
 events = re.findall(r'BEGIN:VEVENT(.*?)END:VEVENT', new_content, re.DOTALL)
