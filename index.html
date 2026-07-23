@@ -1403,6 +1403,7 @@ body {
     <button class="phase-tab" onclick="filterPhase('r16', this)">十六強</button>
     <button class="phase-tab" onclick="filterPhase('qf', this)">四分之一決賽</button>
     <button class="phase-tab" onclick="filterPhase('sf', this)">準決賽</button>
+    <button class="phase-tab" onclick="filterPhase('3rd', this)">季軍賽</button>
     <button class="phase-tab" onclick="filterPhase('final', this)">決賽</button>
   </div>
 
@@ -1587,14 +1588,14 @@ const MATCHES = [
   {date:'2026-07-07',time:'08:00',home:'美國',away:'比利時',phase:'r16',hs:1,as:4},
   {date:'2026-07-08',time:'00:00',home:'阿根廷',away:'埃及',phase:'r16'},
   {date:'2026-07-08',time:'04:00',home:'瑞士',away:'哥倫比亞',phase:'r16'},
-  {date:'2026-07-10',time:'04:00',home:'法國',away:'摩洛哥',phase:'qf'},
-  {date:'2026-07-11',time:'03:00',home:'西班牙',away:'比利時',phase:'qf'},
-  {date:'2026-07-12',time:'05:00',home:'挪威',away:'英格蘭',phase:'qf'},
-  {date:'2026-07-12',time:'09:00',home:'阿根廷',away:'瑞士',phase:'qf'},
-  {date:'2026-07-15',time:'03:00',home:'待定',away:'待定',phase:'sf'},
-  {date:'2026-07-16',time:'03:00',home:'待定',away:'待定',phase:'sf'},
-  {date:'2026-07-19',time:'05:00',home:'待定',away:'待定',phase:'final'},
-  {date:'2026-07-20',time:'03:00',home:'待定',away:'待定',phase:'final'},
+  {date:'2026-07-10',time:'04:00',home:'法國',away:'摩洛哥',phase:'qf',hs:2,as:0},
+  {date:'2026-07-11',time:'03:00',home:'西班牙',away:'比利時',phase:'qf',hs:2,as:1},
+  {date:'2026-07-12',time:'05:00',home:'挪威',away:'英格蘭',phase:'qf',hs:1,as:2,aet:true},
+  {date:'2026-07-12',time:'09:00',home:'阿根廷',away:'瑞士',phase:'qf',hs:3,as:1,aet:true},
+  {date:'2026-07-15',time:'03:00',home:'法國',away:'西班牙',phase:'sf',hs:0,as:2},
+  {date:'2026-07-16',time:'03:00',home:'英格蘭',away:'阿根廷',phase:'sf',hs:1,as:2},
+  {date:'2026-07-19',time:'05:00',home:'法國',away:'英格蘭',phase:'3rd',hs:4,as:6},
+  {date:'2026-07-20',time:'03:00',home:'西班牙',away:'阿根廷',phase:'final',hs:1,as:0,aet:true},
 ];
 
 const STAGE_BANNERS = {
@@ -1944,7 +1945,7 @@ document.addEventListener('visibilitychange', () => {
 // 點擊卡片開啟；基本資訊立即顯示，詳情（半場比分、主審）與小組積分榜
 // 從 /api/match/:id 與 /api/standings 並行載入後補上。
 // 網址 hash（#m+比賽ID）支援深連結，可直接分享單場比賽。
-const PHASE_ZH = { group:'小組賽', r32:'三十二強', r16:'十六強', qf:'四分之一決賽', sf:'準決賽', final:'決賽' };
+const PHASE_ZH = { group:'小組賽', r32:'三十二強', r16:'十六強', qf:'四分之一決賽', sf:'準決賽', '3rd':'季軍賽', final:'決賽' };
 const STATUS_ZH = {
   TIMED:'未開賽', SCHEDULED:'未開賽', IN_PLAY:'比賽進行中', PAUSED:'中場休息',
   FINISHED:'已完賽', SUSPENDED:'比賽暫停', POSTPONED:'延期', CANCELLED:'取消', AWARDED:'判定結果',
